@@ -1,5 +1,4 @@
 import json
-import subprocess
 import re
 import hashlib
 import urllib.request
@@ -13,7 +12,14 @@ from update_payloads import update_readme
 
 JSON_FILE = "payloads.json"
 PAYLOADS_DIR = "payloads"
-BASE_URL = "https://github.com/itsPLK/ps5-payloads-mirror/releases/download/payloads-mirror"
+
+# Forgejo mirror configuration (see update_payloads.py). Env vars are set by the
+# Forgejo Actions runner; the fallback literals are for local runs.
+SERVER_URL = os.environ.get("GITHUB_SERVER_URL", "https://git.richey.dev").rstrip("/")
+OWNER, REPO = os.environ.get("GITHUB_REPOSITORY", "miles/raring-payloads-mirror").split("/", 1)
+MIRROR_TAG = "payloads-mirror"
+BASE_URL = f"{SERVER_URL}/{OWNER}/{REPO}/releases/download/{MIRROR_TAG}"
+GH_UPSTREAM_TOKEN = os.environ.get("GH_UPSTREAM_TOKEN")
 
 def get_repo_info(url):
     match = re.search(r"https?://([^/]+)/([^/]+)/([^/]+)", url)
@@ -84,9 +90,14 @@ def add_payload():
     print(f"Fetching latest release info for {owner}/{repo} on {domain}...")
     try:
         if domain == "github.com":
-            cmd = ["gh", "api", f"repos/{owner}/{repo}/releases/latest"]
-            result = subprocess.run(cmd, capture_output=True, text=True, check=True)
-            release = json.loads(result.stdout)
+            # Read GitHub upstreams via the public REST API directly (no `gh` CLI).
+            api_url = f"https://api.github.com/repos/{owner}/{repo}/releases/latest"
+            headers = {'User-Agent': 'Mozilla/5.0'}
+            if GH_UPSTREAM_TOKEN:
+                headers['Authorization'] = f"Bearer {GH_UPSTREAM_TOKEN}"
+            req = urllib.request.Request(api_url, headers=headers)
+            with urllib.request.urlopen(req) as response:
+                release = json.loads(response.read().decode('utf-8'))
         else:
             api_url = f"https://{domain}/api/v1/repos/{owner}/{repo}/releases/latest"
             req = urllib.request.Request(api_url, headers={'User-Agent': 'Mozilla/5.0'})

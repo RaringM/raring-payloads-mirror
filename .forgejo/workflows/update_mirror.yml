@@ -5,9 +5,6 @@ on:
     - cron: '0 0 * * *' # Daily at midnight UTC
   workflow_dispatch: # Manual trigger
 
-permissions:
-  contents: write
-
 jobs:
   update-mirror:
     runs-on: ubuntu-latest
@@ -22,29 +19,19 @@ jobs:
 
       - name: Run Payloads Update Script
         env:
+          # Forgejo auto-provides this token with write access to this repo
+          # (releases + push). The script does the release create/upload/cleanup
+          # itself via the Forgejo API. If release writes 403, create a
+          # personal access token (scope write:repository) and expose it as a
+          # FORGEJO_TOKEN secret instead.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python update_payloads.py
 
-      - name: Create and Update payloads-mirror Release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          # Create release if it doesn't exist
-          gh release create payloads-mirror --title "Payloads Mirror" --notes "Automated mirror of payloads." || true
-
-          # Upload all payload binaries
-          if [ -d "payloads" ] && [ "$(ls -A payloads)" ]; then
-            echo "Uploading payloads to release..."
-            gh release upload payloads-mirror payloads/* --clobber
-          else
-            echo "No payloads to upload."
-          fi
-
       - name: Commit and Push payloads.json
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "forgejo-actions[bot]"
+          git config user.email "forgejo-actions[bot]@noreply.git.richey.dev"
           git add payloads.json README.md download_stats.json
           git commit -m "Auto-update payloads.json metadata" || echo "No changes to commit"
           git push
