@@ -29,6 +29,11 @@ USER_AGENT = "ps5-payloads-mirror-bot"
 # Optional token to raise GitHub's 60/hr anonymous API limit for upstream reads.
 GH_UPSTREAM_TOKEN = os.environ.get("GH_UPSTREAM_TOKEN")
 
+# Payloads (matched by their "name") that should also track pre-releases. The
+# /releases/latest endpoint skips pre-releases, so names listed here fetch the
+# full release list and pick the newest entry instead. Add more names as needed.
+PRERELEASE_PAYLOADS = {"ShadowMountPlus"}
+
 def get_repo_info(url):
     # Extract domain, owner and repo from various Git URL formats
     match = re.search(r"https?://([^/]+)/([^/]+)/([^/]+)", url)
@@ -49,23 +54,35 @@ def get_repo_info(url):
         return domain, owner, repo
     return None, None, None
 
-def get_latest_release(domain, owner, repo):
+def _newest_release(releases):
+    # From a releases list, return the newest non-draft release (pre-releases
+    # included). Sort by published_at ourselves so we don't rely on API ordering.
+    published = [r for r in releases if not r.get("draft")]
+    published.sort(key=lambda r: r.get("published_at") or "", reverse=True)
+    return published[0] if published else None
+
+def _fetch_json(url, headers):
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req) as response:
+        return json.loads(response.read().decode('utf-8'))
+
+def get_latest_release(domain, owner, repo, include_prerelease=False):
     try:
         if domain == "github.com":
             # Read GitHub upstreams via the public REST API directly (no `gh` CLI).
-            api_url = f"https://api.github.com/repos/{owner}/{repo}/releases/latest"
             headers = {'User-Agent': 'Mozilla/5.0'}
             if GH_UPSTREAM_TOKEN:
                 headers['Authorization'] = f"Bearer {GH_UPSTREAM_TOKEN}"
-            req = urllib.request.Request(api_url, headers=headers)
-            with urllib.request.urlopen(req) as response:
-                return json.loads(response.read().decode('utf-8'))
+            base = f"https://api.github.com/repos/{owner}/{repo}/releases"
         else:
             # Gitea/Forgejo-compatible REST API (e.g. git.etawen.dev).
-            api_url = f"https://{domain}/api/v1/repos/{owner}/{repo}/releases/latest"
-            req = urllib.request.Request(api_url, headers={'User-Agent': 'Mozilla/5.0'})
-            with urllib.request.urlopen(req) as response:
-                return json.loads(response.read().decode('utf-8'))
+            headers = {'User-Agent': 'Mozilla/5.0'}
+            base = f"https://{domain}/api/v1/repos/{owner}/{repo}/releases"
+
+        if include_prerelease:
+            # /releases/latest skips pre-releases; fetch the list and pick newest.
+            return _newest_release(_fetch_json(f"{base}?per_page=20&limit=20", headers))
+        return _fetch_json(f"{base}/latest", headers)
     except Exception as e:
         print(f"Error fetching {domain}/{owner}/{repo}: {e}")
         return None
@@ -377,8 +394,9 @@ def update_payloads():
         if not owner:
             continue
             
+        include_prerelease = item.get("name") in PRERELEASE_PAYLOADS
         print(f"Checking {owner}/{repo_name} on {domain}...")
-        release = get_latest_release(domain, owner, repo_name)
+        release = get_latest_release(domain, owner, repo_name, include_prerelease)
         if not release:
             continue
             
