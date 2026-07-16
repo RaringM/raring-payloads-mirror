@@ -1,15 +1,15 @@
 [
   {
     "name": "ShadowMountPlus",
-    "filename": "ShadowMountPlus_1.7alpha2.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7alpha2.elf",
+    "filename": "ShadowMountPlus_1.7alpha3.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7alpha3.elf",
     "source": "https://github.com/drakmor/ShadowMountPlus/releases",
-    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7alpha2/ShadowMountPlus_1.7alpha2.zip",
+    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7alpha3/ShadowMountPlus_1.7alpha3.zip",
     "extract_file": "shadowmountplus.elf",
     "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
-    "last_update": "2026-07-14",
-    "version": "1.7alpha2",
-    "checksum": "074ee5d2b0803555ca07b988bcea2bef480c250aa534aa735512a1dab45455f8"
+    "last_update": "2026-07-15",
+    "version": "1.7alpha3",
+    "checksum": "16ea98e23f0f3400b7168c203dd371f347124c48817550be95c36db4d867625b"
   },
   {
     "name": "garlic-savemgr",

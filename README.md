@@ -7,7 +7,7 @@ This repository contains an automated mirror of useful payloads for the PlayStat
 <!-- PAYLOADS_START -->
 | Payload | Version | Description | Last Updated | Source | Download |
 | --- | --- | --- | --- | --- | --- |
-| **ShadowMountPlus** | `1.7alpha2` | A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles. | `2026-07-14` | [Source](https://github.com/drakmor/ShadowMountPlus/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7alpha2.elf) |
+| **ShadowMountPlus** | `1.7alpha3` | A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles. | `2026-07-15` | [Source](https://github.com/drakmor/ShadowMountPlus/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7alpha3.elf) |
 | **garlic-savemgr** | `v1.12` | PS5 save decrypt/encrypt/browse with embedded web UI. | `2026-07-13` | [Source](https://git.etawen.dev/earthonion/garlic-savemgr/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/garlic-savemgr_v1.12.elf) |
 | **ps5-linux-loader** | `v2.4` | Linux payload implementing HV exploits to run a custom bootloader | `2026-07-06` | [Source](https://github.com/ps5-linux/ps5-linux-loader/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-linux-loader_v2.4.elf) |
 | **kstuff-lite** | `v1.09` | Lite version of kstuff | `2026-07-04` | [Source](https://github.com/EchoStretch/kstuff-lite/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/kstuff-lite_v1.09.elf) |
