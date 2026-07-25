@@ -146,6 +146,19 @@
     "checksum": "9c1b242eaed3704ef18be45d001a2c4ebf2d9222cfe3cbb0f0c3db33309abac9"
   },
   {
+    "name": "np-fake-signin",
+    "filename": "np-fake-signin_v1.3.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/np-fake-signin_v1.3.elf",
+    "source": "https://git.etawen.dev/earthonion/np-fake-signin/releases",
+    "source_direct": "https://git.etawen.dev/earthonion/np-fake-signin/releases/download/v1.3/np-fake-signin-ps5.elf",
+    "asset_pattern": "ps5",
+    "description": "Fake PlayStation Network sign-in payload for offline play",
+    "last_update": "2026-05-15",
+    "version": "v1.3",
+    "category": "System & Jailbreak",
+    "checksum": "f5c66fcb9e3f512e5463a7123d819b87f063d9955639366fa7ad26a2f0abefa4"
+  },
+  {
     "name": "ftpsrv",
     "filename": "ftpsrv_v0.20.elf",
     "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ftpsrv_v0.20.elf",
