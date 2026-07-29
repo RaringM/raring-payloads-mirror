@@ -1,5 +1,17 @@
 [
   {
+    "name": "ps5-app-dumper",
+    "filename": "ps5-app-dumper_v1.11.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-app-dumper_v1.11.elf",
+    "source": "https://github.com/EchoStretch/ps5-app-dumper/releases",
+    "source_direct": "https://github.com/EchoStretch/ps5-app-dumper/releases/download/v1.11/ps5-app-dumper.elf",
+    "description": "A small utility to dump PS5 application files from the console's pfsmnt to a connected USB storage device.",
+    "last_update": "2026-07-28",
+    "version": "v1.11",
+    "category": "Utilities & Tools",
+    "checksum": "18483751ebaea6879b020a9dd87c0a4fb4f1bf09f3708d950362a483f78cc0d0"
+  },
+  {
     "name": "pldmgr",
     "filename": "pldmgr_v0.5.0.elf",
     "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/pldmgr_v0.5.0.elf",
@@ -206,18 +218,6 @@
     "version": "0.6",
     "category": "System & Jailbreak",
     "checksum": "0e87e92959791d9edf04c314802fcf18ccf37db74ae353d434a0062557f85093"
-  },
-  {
-    "name": "ps5-app-dumper",
-    "filename": "ps5-app-dumper_v1.10.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-app-dumper_v1.10.elf",
-    "source": "https://github.com/EchoStretch/ps5-app-dumper/releases",
-    "source_direct": "https://github.com/EchoStretch/ps5-app-dumper/releases/download/v1.10/ps5-app-dumper.elf",
-    "description": "A small utility to dump PS5 application files from the console's pfsmnt to a connected USB storage device.",
-    "last_update": "2026-05-03",
-    "version": "v1.10",
-    "category": "Utilities & Tools",
-    "checksum": "95382a9e37987d8eb931cbe5db618e77d293099ef4314e3288d9899bd5ac5c00"
   },
   {
     "name": "BackPork",
