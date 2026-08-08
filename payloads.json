@@ -1,5 +1,30 @@
 [
   {
+    "name": "ShadowMountPlus",
+    "filename": "ShadowMountPlus_1.7alpha5.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7alpha5.elf",
+    "source": "https://github.com/drakmor/ShadowMountPlus/releases",
+    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7alpha5/ShadowMountPlus_1.7alpha5.zip",
+    "extract_file": "shadowmountplus.elf",
+    "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
+    "last_update": "2026-08-08",
+    "version": "1.7alpha5",
+    "category": "Utilities & Tools",
+    "checksum": "b935ef34aa26f55b1fcb3f151729a7e797cd4b820f34ef81948178e5511995a4"
+  },
+  {
+    "name": "nanoDNS",
+    "filename": "nanoDNS_0.4.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/nanoDNS_0.4.elf",
+    "source": "https://github.com/drakmor/nanoDNS/releases",
+    "source_direct": "https://github.com/drakmor/nanoDNS/releases/download/0.4/nanodns.elf",
+    "description": "Local DNS proxy server",
+    "last_update": "2026-08-04",
+    "version": "0.4",
+    "category": "Networking & Servers",
+    "checksum": "dcb845f3570771275b22b37534bf924a7f8ae219fb91ef00c6bccab85d1c2420"
+  },
+  {
     "name": "pldmgr",
     "filename": "pldmgr_v0.5.1.elf",
     "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/pldmgr_v0.5.1.elf",
@@ -84,19 +109,6 @@
     "checksum": "18483751ebaea6879b020a9dd87c0a4fb4f1bf09f3708d950362a483f78cc0d0"
   },
   {
-    "name": "ShadowMountPlus",
-    "filename": "ShadowMountPlus_1.7alpha4.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7alpha4.elf",
-    "source": "https://github.com/drakmor/ShadowMountPlus/releases",
-    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7alpha4/ShadowMountPlus_1.7alpha4.zip",
-    "extract_file": "shadowmountplus.elf",
-    "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
-    "last_update": "2026-07-16",
-    "version": "1.7alpha4",
-    "category": "Utilities & Tools",
-    "checksum": "7a9f948f2f0d4d1b4974cb59a7dfa01dfd3db79bc0b83c26355d992d9e73449e"
-  },
-  {
     "name": "garlic-savemgr",
     "filename": "garlic-savemgr_v1.12.elf",
     "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/garlic-savemgr_v1.12.elf",
@@ -156,18 +168,6 @@
     "version": "v1.5.0",
     "category": "Networking & Servers",
     "checksum": "6cf6a738112fc339619ebe772690fa611f60ecdb20164a0e3f49e137277bc42b"
-  },
-  {
-    "name": "nanoDNS",
-    "filename": "nanoDNS_0.3.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/nanoDNS_0.3.elf",
-    "source": "https://github.com/drakmor/nanoDNS/releases",
-    "source_direct": "https://github.com/drakmor/nanoDNS/releases/download/0.3/nanodns.elf",
-    "description": "Local DNS proxy server",
-    "last_update": "2026-06-03",
-    "version": "0.3",
-    "category": "Networking & Servers",
-    "checksum": "ce1c8b31036ab948da65b362a4b6f249ffca8a555fc5bc4b051ec65d041bc944"
   },
   {
     "name": "Lapy-JB-Daemon",

@@ -62,5 +62,13 @@
   "websrv_v0.33.elf": {
     "download_count": 1,
     "deleted_at": "2026-08-05"
+  },
+  "nanoDNS_0.3.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-08-08"
+  },
+  "ShadowMountPlus_1.7alpha4.elf": {
+    "download_count": 2,
+    "deleted_at": "2026-08-08"
   }
 }
