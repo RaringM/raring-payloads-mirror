@@ -13,12 +13,12 @@ from update_payloads import update_readme
 JSON_FILE = "payloads.json"
 PAYLOADS_DIR = "payloads"
 
-# Forgejo mirror configuration (see update_payloads.py). Env vars are set by the
-# Forgejo Actions runner; the fallback literals are for local runs.
-SERVER_URL = os.environ.get("GITHUB_SERVER_URL", "https://git.richey.dev").rstrip("/")
+# Forgejo mirror configuration (see update_payloads.py). Do not use the runner's
+# server URL for public links because it may be an internal or legacy hostname.
+PUBLIC_SERVER_URL = os.environ.get("MIRROR_PUBLIC_URL", "https://git.richey.dev").rstrip("/")
 OWNER, REPO = os.environ.get("GITHUB_REPOSITORY", "miles/raring-payloads-mirror").split("/", 1)
 MIRROR_TAG = "payloads-mirror"
-BASE_URL = f"{SERVER_URL}/{OWNER}/{REPO}/releases/download/{MIRROR_TAG}"
+BASE_URL = f"{PUBLIC_SERVER_URL}/{OWNER}/{REPO}/releases/download/{MIRROR_TAG}"
 GH_UPSTREAM_TOKEN = os.environ.get("GH_UPSTREAM_TOKEN")
 
 def get_repo_info(url):

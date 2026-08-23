@@ -19,6 +19,9 @@ jobs:
 
       - name: Run Payloads Update Script
         env:
+          # Public URLs in payloads.json must use the canonical external host,
+          # independently of the runner-provided GITHUB_SERVER_URL.
+          MIRROR_PUBLIC_URL: https://git.richey.dev
           # Forgejo auto-provides this token with write access to this repo
           # (releases + push). The script does the release create/upload/cleanup
           # itself via the Forgejo API. If release writes 403, create a

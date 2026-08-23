@@ -16,14 +16,15 @@ JSON_FILE = "payloads.json"
 PAYLOADS_DIR = "payloads"
 STATS_FILE = "download_stats.json"
 
-# Forgejo mirror configuration. In CI the Forgejo Actions runner injects these env
-# vars; the fallback literals are for local runs against the public instance.
+# Forgejo mirror configuration. The runner's server URL may be an internal or
+# legacy hostname, so keep the canonical public URL separate from API access.
 SERVER_URL = os.environ.get("GITHUB_SERVER_URL", "https://git.richey.dev").rstrip("/")
 API_URL = os.environ.get("GITHUB_API_URL", f"{SERVER_URL}/api/v1").rstrip("/")
+PUBLIC_SERVER_URL = os.environ.get("MIRROR_PUBLIC_URL", "https://git.richey.dev").rstrip("/")
 OWNER, REPO = os.environ.get("GITHUB_REPOSITORY", "miles/raring-payloads-mirror").split("/", 1)
 TOKEN = os.environ.get("FORGEJO_TOKEN") or os.environ.get("GITHUB_TOKEN")
 MIRROR_TAG = "payloads-mirror"
-BASE_URL = f"{SERVER_URL}/{OWNER}/{REPO}/releases/download/{MIRROR_TAG}"
+BASE_URL = f"{PUBLIC_SERVER_URL}/{OWNER}/{REPO}/releases/download/{MIRROR_TAG}"
 USER_AGENT = "ps5-payloads-mirror-bot"
 
 # Optional token to raise GitHub's 60/hr anonymous API limit for upstream reads.
@@ -272,7 +273,7 @@ This repository contains an automated mirror of useful payloads for the PlayStat
 
 ## Support & Suggestions
 
-If you have suggestions for a new payload to be added or if there's an important issue with some payload, please report them in the [Issues section]({SERVER_URL}/{OWNER}/{REPO}/issues/new).
+If you have suggestions for a new payload to be added or if there's an important issue with some payload, please report them in the [Issues section]({PUBLIC_SERVER_URL}/{OWNER}/{REPO}/issues/new).
 """
 
     if not os.path.exists(readme_path):
