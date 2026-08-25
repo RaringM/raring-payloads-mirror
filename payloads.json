@@ -1,15 +1,40 @@
 [
   {
     "name": "ps5upload",
-    "filename": "ps5upload_v5.4.13.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v5.4.13.elf",
+    "filename": "ps5upload_v5.4.19.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v5.4.19.elf",
     "source": "https://github.com/phantomptr/ps5upload/releases",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v5.4.13/ps5upload-5.4.13.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v5.4.19/ps5upload-5.4.19.elf",
     "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
-    "last_update": "2026-08-23",
-    "version": "v5.4.13",
+    "last_update": "2026-08-24",
+    "version": "v5.4.19",
     "category": "Networking & Servers",
-    "checksum": "13c124e644dbab1594c759536b3ddd9e4b94c3a12e57a5e2bfe92f76d60bc61e"
+    "checksum": "33665dd87ede0dd020522222e9240405bac5036157132ba5fa92624378f94c7c"
+  },
+  {
+    "name": "WebKit-Autoloader-Installer",
+    "filename": "WebKit-Autoloader-Installer_v0.4.0.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/WebKit-Autoloader-Installer_v0.4.0.elf",
+    "source": "https://github.com/itsPLK/ps5-webkit-autoloader/releases",
+    "source_direct": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.4.0/webkit-autoloader-installer_v0.4.0.elf",
+    "description": "Installs WebKit Autoloader on homescreen (FW 1.00-5.50 & 9.00-12.00)",
+    "last_update": "2026-08-24",
+    "version": "v0.4.0",
+    "category": "Loaders",
+    "checksum": "179d5e52ec3e0f595900b40883c0e10cc1fba1efc275a547f47e828d45d05915"
+  },
+  {
+    "name": "ShadowMountPlus",
+    "filename": "ShadowMountPlus_1.7alpha10.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7alpha10.elf",
+    "source": "https://github.com/drakmor/ShadowMountPlus/releases",
+    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7alpha10/ShadowMountPlus_1.7alpha10.zip",
+    "extract_file": "shadowmountplus.elf",
+    "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
+    "last_update": "2026-08-24",
+    "version": "1.7alpha10",
+    "category": "Utilities & Tools",
+    "checksum": "1dbf2131327a401a71020fa586350a795fd5eced3ecaa688ae194944a05f746d"
   },
   {
     "name": "ps5-web-file-manager",
@@ -22,6 +47,19 @@
     "version": "v1.6",
     "category": "Utilities & Tools",
     "checksum": "3b2bd4f8c86b125d703fda5806d732580de7b9fc453a3fa831743366239ace62"
+  },
+  {
+    "name": "slopkit",
+    "filename": "slopkit_browser-tile-r11.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/slopkit_browser-tile-r11.elf",
+    "source": "https://git.richey.dev/miles/slopkit/releases",
+    "source_direct": "https://git.richey.dev/miles/slopkit/releases/download/browser-tile-r11/slopkit-browser-tile.elf",
+    "asset_pattern": "browser-tile",
+    "description": "Installs the SlopKit media tile and seeds its managed offline cache.",
+    "last_update": "2026-08-23",
+    "version": "browser-tile-r11",
+    "category": "Loaders",
+    "checksum": "3fe93e31d8518fe5348dc72d048673de2e7a56ccbddfb35add0bc60e18fe54bf"
   },
   {
     "name": "elfldr",
@@ -48,19 +86,6 @@
     "checksum": "b6d366f4101fa2fcc14a353d083ef7e45e1cc86ef457bb20502bd8680dce4d73"
   },
   {
-    "name": "slopkit",
-    "filename": "slopkit_browser-tile-r10.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/slopkit_browser-tile-r10.elf",
-    "source": "https://git.richey.dev/miles/slopkit/releases",
-    "source_direct": "https://git.richey.dev/miles/slopkit/releases/download/browser-tile-r10/slopkit-browser-tile.elf",
-    "asset_pattern": "browser-tile",
-    "description": "Installs the SlopKit media tile and seeds its managed offline cache.",
-    "last_update": "2026-08-22",
-    "version": "browser-tile-r10",
-    "category": "Loaders",
-    "checksum": "49826bdeea7a127bf715c4fa12fccf2b514a8235b2f2ae595391df69b3cc4875"
-  },
-  {
     "name": "ftpsrv",
     "filename": "ftpsrv_v0.21.1.elf",
     "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ftpsrv_v0.21.1.elf",
@@ -71,31 +96,6 @@
     "version": "v0.21.1",
     "category": "Networking & Servers",
     "checksum": "7d4b31c83eae4e056580482a3a074e1db25922efc74ac1e439473b45d71a5938"
-  },
-  {
-    "name": "WebKit-Autoloader-Installer",
-    "filename": "WebKit-Autoloader-Installer_v0.3.1.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/WebKit-Autoloader-Installer_v0.3.1.elf",
-    "source": "https://github.com/itsPLK/ps5-webkit-autoloader/releases",
-    "source_direct": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.3.1/webkit-autoloader-installer_v0.3.1.elf",
-    "description": "Installs WebKit Autoloader on homescreen (FW 1.00-5.50 & 9.00-12.00)",
-    "last_update": "2026-08-19",
-    "version": "v0.3.1",
-    "category": "Loaders",
-    "checksum": "69beea7c4460d283606889f7ae1685f32e8fb7203274c279eeefa97fe4f1eb17"
-  },
-  {
-    "name": "ShadowMountPlus",
-    "filename": "ShadowMountPlus_1.7alpha8.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7alpha8.elf",
-    "source": "https://github.com/drakmor/ShadowMountPlus/releases",
-    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7alpha8/ShadowMountPlus_1.7alpha8.zip",
-    "extract_file": "shadowmountplus.elf",
-    "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
-    "last_update": "2026-08-19",
-    "version": "1.7alpha8",
-    "category": "Utilities & Tools",
-    "checksum": "f15653fe90d81e5f82841ca693c0599d307c384d6454c1b0cc18190ae1ef4812"
   },
   {
     "name": "kstuff-lite",
