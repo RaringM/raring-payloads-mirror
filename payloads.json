@@ -1,5 +1,18 @@
 [
   {
+    "name": "ShadowMountPlus",
+    "filename": "ShadowMountPlus_1.7alpha11.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7alpha11.elf",
+    "source": "https://github.com/drakmor/ShadowMountPlus/releases",
+    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7alpha11/ShadowMountPlus_1.7alpha11.zip",
+    "extract_file": "shadowmountplus.elf",
+    "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
+    "last_update": "2026-08-25",
+    "version": "1.7alpha11",
+    "category": "Utilities & Tools",
+    "checksum": "e9daf5dea90807fc653e02180a0eaacf09bcc88e5d99d3f67aa6d7bbf1996522"
+  },
+  {
     "name": "ps5upload",
     "filename": "ps5upload_v5.4.19.elf",
     "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v5.4.19.elf",
@@ -22,19 +35,6 @@
     "version": "v0.4.0",
     "category": "Loaders",
     "checksum": "179d5e52ec3e0f595900b40883c0e10cc1fba1efc275a547f47e828d45d05915"
-  },
-  {
-    "name": "ShadowMountPlus",
-    "filename": "ShadowMountPlus_1.7alpha10.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7alpha10.elf",
-    "source": "https://github.com/drakmor/ShadowMountPlus/releases",
-    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7alpha10/ShadowMountPlus_1.7alpha10.zip",
-    "extract_file": "shadowmountplus.elf",
-    "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
-    "last_update": "2026-08-24",
-    "version": "1.7alpha10",
-    "category": "Utilities & Tools",
-    "checksum": "1dbf2131327a401a71020fa586350a795fd5eced3ecaa688ae194944a05f746d"
   },
   {
     "name": "ps5-web-file-manager",
@@ -107,7 +107,7 @@
     "last_update": "2026-08-12",
     "version": "v1.10",
     "category": "System & Jailbreak",
-    "checksum": "b1dfe57f367a35374f605127915eda38c76a6ed5d1c729e427955798bd78c66a"
+    "checksum": "82cbb1e70f8a562317d6b65269cf6aa0d7d94e22df4f1ac89a260ca0ec261252"
   },
   {
     "name": "BFpilot",
