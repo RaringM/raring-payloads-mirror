@@ -7,7 +7,7 @@ This repository contains an automated mirror of useful payloads for the PlayStat
 <!-- PAYLOADS_START -->
 | Payload | Version | Description | Last Updated | Source | Download |
 | --- | --- | --- | --- | --- | --- |
-| **ps5upload** | `v5.14.0` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-08-29` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v5.14.0.elf) |
+| **ps5upload** | `v5.15.0` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-09-01` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v5.15.0.elf) |
 | **ps5-web-file-manager** | `v1.7` | A file manager for PS5 with a web UI | `2026-08-29` | [Source](https://github.com/owendswang/ps5-web-file-manager/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-web-file-manager_v1.7.elf) |
 | **elfldr** | `v0.26` | An ELF loader for jailbroken PS5s that accepts payloads on port 9021 | `2026-08-29` | [Source](https://github.com/ps5-payload-dev/elfldr/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/elfldr_v0.26.elf) |
 | **ShadowMountPlus** | `1.7alpha12` | A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles. | `2026-08-28` | [Source](https://github.com/drakmor/ShadowMountPlus/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7alpha12.elf) |
