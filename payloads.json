@@ -1,5 +1,18 @@
 [
   {
+    "name": "ShadowMountPlus",
+    "filename": "ShadowMountPlus_1.7alpha13.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7alpha13.elf",
+    "source": "https://github.com/drakmor/ShadowMountPlus/releases",
+    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7alpha13/ShadowMountPlus_1.7alpha13.zip",
+    "extract_file": "shadowmountplus.elf",
+    "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
+    "last_update": "2026-09-03",
+    "version": "1.7alpha13",
+    "category": "Utilities & Tools",
+    "checksum": "28b83d88cd650d8addc34369dae6e8f0a27b0b2d14282d63e7bd1cecf3ce8adb"
+  },
+  {
     "name": "ps5upload",
     "filename": "ps5upload_v5.15.0.elf",
     "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v5.15.0.elf",
@@ -34,19 +47,6 @@
     "version": "v0.26",
     "category": "Loaders",
     "checksum": "ed6d587a057c09d6a95b2176e336d9ffc605e547ac56462128b029e47b8ccea1"
-  },
-  {
-    "name": "ShadowMountPlus",
-    "filename": "ShadowMountPlus_1.7alpha12.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7alpha12.elf",
-    "source": "https://github.com/drakmor/ShadowMountPlus/releases",
-    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7alpha12/ShadowMountPlus_1.7alpha12.zip",
-    "extract_file": "shadowmountplus.elf",
-    "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
-    "last_update": "2026-08-28",
-    "version": "1.7alpha12",
-    "category": "Utilities & Tools",
-    "checksum": "b5496713a2663b378130b3144ad75d287e094e2b2076ed9fd7f880b85e40074f"
   },
   {
     "name": "WebKit-Autoloader-Installer",
