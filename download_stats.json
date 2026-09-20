@@ -186,5 +186,17 @@
   "garlic-savemgr_v1.13.elf": {
     "download_count": 1,
     "deleted_at": "2026-09-20"
+  },
+  "kstuff-lite_v1.10.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-09-20"
+  },
+  "ps5upload_v5.30.0.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-09-20"
+  },
+  "ShadowMountPlus_1.7alpha13fix1.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-09-20"
   }
 }
