@@ -206,5 +206,13 @@
   "ps5upload_v5.31.1.elf": {
     "download_count": 0,
     "deleted_at": "2026-09-21"
+  },
+  "ps5upload_v5.31.3.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-09-21"
+  },
+  "ShadowMountPlus_1.7beta1.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-09-21"
   }
 }
