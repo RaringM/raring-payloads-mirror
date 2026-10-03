@@ -1,5 +1,18 @@
 [
   {
+    "name": "np-fake-signin",
+    "filename": "np-fake-signin_v1.4.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/np-fake-signin_v1.4.elf",
+    "source": "https://git.etawen.dev/earthonion/np-fake-signin/releases",
+    "source_direct": "https://git.etawen.dev/earthonion/np-fake-signin/releases/download/v1.4/np-fake-signin-ps5.elf",
+    "asset_pattern": "ps5",
+    "description": "Fake PlayStation Network sign-in payload for offline play",
+    "last_update": "2026-10-02",
+    "version": "v1.4",
+    "category": "System & Jailbreak",
+    "checksum": "9ec8562b3e3f6508071e280037e225371d8a6c297e74b8ae4d240e357ee38eca"
+  },
+  {
     "name": "ps5upload",
     "filename": "ps5upload_v5.41.0.elf",
     "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v5.41.0.elf",
@@ -25,6 +38,18 @@
     "checksum": "2a7427e20ba7a70bd8cd01e47eb00ee7ca82db82dff3da7884f48f9c3fcbe95a"
   },
   {
+    "name": "CheatRunner",
+    "filename": "CheatRunner_v0.17.2.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/CheatRunner_v0.17.2.elf",
+    "source": "https://github.com/notmaj0r/CheatRunner/releases",
+    "source_direct": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.17.2/CheatRunner.elf",
+    "description": "Web-based game cheat trainer",
+    "last_update": "2026-10-01",
+    "version": "v0.17.2",
+    "category": "Utilities & Tools",
+    "checksum": "36ad03e236e6603aaaf05d95ed3399c7b54475a9bceba085cbe02899bc88ae0f"
+  },
+  {
     "name": "WebKit-Autoloader-Installer",
     "filename": "WebKit-Autoloader-Installer_v0.5.2.elf",
     "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/WebKit-Autoloader-Installer_v0.5.2.elf",
@@ -35,18 +60,6 @@
     "version": "v0.5.2",
     "category": "Loaders",
     "checksum": "f990e48e8330231d2066a7b8ab6dc25fda83b2cc36cb426c472b35b33767451a"
-  },
-  {
-    "name": "CheatRunner",
-    "filename": "CheatRunner_v0.17.1.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/CheatRunner_v0.17.1.elf",
-    "source": "https://github.com/notmaj0r/CheatRunner/releases",
-    "source_direct": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.17.1/CheatRunner.elf",
-    "description": "Web-based game cheat trainer",
-    "last_update": "2026-09-30",
-    "version": "v0.17.1",
-    "category": "Utilities & Tools",
-    "checksum": "6863f06cb6ff41f846d84a0542c21469b52cacf55c9e6a0e2c74c114b3a55212"
   },
   {
     "name": "zftpd",
@@ -277,19 +290,6 @@
     "version": "1.2-dr-test1",
     "category": "System & Jailbreak",
     "checksum": "9c1b242eaed3704ef18be45d001a2c4ebf2d9222cfe3cbb0f0c3db33309abac9"
-  },
-  {
-    "name": "np-fake-signin",
-    "filename": "np-fake-signin_v1.3.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/np-fake-signin_v1.3.elf",
-    "source": "https://git.etawen.dev/earthonion/np-fake-signin/releases",
-    "source_direct": "https://git.etawen.dev/earthonion/np-fake-signin/releases/download/v1.3/np-fake-signin-ps5.elf",
-    "asset_pattern": "ps5",
-    "description": "Fake PlayStation Network sign-in payload for offline play",
-    "last_update": "2026-05-15",
-    "version": "v1.3",
-    "category": "System & Jailbreak",
-    "checksum": "f5c66fcb9e3f512e5463a7123d819b87f063d9955639366fa7ad26a2f0abefa4"
   },
   {
     "name": "kstuff-toggle",
