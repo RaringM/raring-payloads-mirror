@@ -270,5 +270,17 @@
   "np-fake-signin_v1.3.elf": {
     "download_count": 0,
     "deleted_at": "2026-10-03"
+  },
+  "ps5-app-dumper_v2.00.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-04"
+  },
+  "ShadowMountPlus_1.7beta3.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-10-04"
+  },
+  "slopkit_browser-tile-r11.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-10-04"
   }
 }
