@@ -1,5 +1,29 @@
 [
   {
+    "name": "ps5upload",
+    "filename": "ps5upload_v6.1.0.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v6.1.0.elf",
+    "source": "https://github.com/phantomptr/ps5upload/releases",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v6.1.0/ps5upload-6.1.0.elf",
+    "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
+    "last_update": "2026-10-05",
+    "version": "v6.1.0",
+    "category": "Networking & Servers",
+    "checksum": "39bb275892ad9f07dfd6da56de9467945b0c9dc839db877cd00d881aa60481e9"
+  },
+  {
+    "name": "ps5-web-file-manager",
+    "filename": "ps5-web-file-manager_v1.10.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-web-file-manager_v1.10.elf",
+    "source": "https://github.com/owendswang/ps5-web-file-manager/releases",
+    "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.10/wfm-7zip-helper.elf",
+    "description": "A file manager for PS5 with a web UI",
+    "last_update": "2026-10-05",
+    "version": "v1.10",
+    "category": "Utilities & Tools",
+    "checksum": "dc28dfd499a97e389c5dbb6c1915404764d5a8f8d35869d2a7a9f5c98c2bc7ff"
+  },
+  {
     "name": "ShadowMountPlus",
     "filename": "ShadowMountPlus_1.7beta4.elf",
     "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7beta4.elf",
@@ -49,18 +73,6 @@
     "version": "v0.1.0",
     "category": "Loaders",
     "checksum": "1293fe0ed9018e7acaa2e9db8c173c8964d92ec44ba9145a9ef3e286c0b750f3"
-  },
-  {
-    "name": "ps5upload",
-    "filename": "ps5upload_v5.41.0.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v5.41.0.elf",
-    "source": "https://github.com/phantomptr/ps5upload/releases",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v5.41.0/ps5upload-5.41.0.elf",
-    "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
-    "last_update": "2026-10-01",
-    "version": "v5.41.0",
-    "category": "Networking & Servers",
-    "checksum": "90db08434228a08554e06a949f26457fb25c9b607f126fa63616b8d261426dee"
   },
   {
     "name": "CheatRunner",
@@ -158,18 +170,6 @@
     "version": "v1.13.1",
     "category": "Utilities & Tools",
     "checksum": "b0fc2fcdda977d2a1207d77148746859b7ea7f3cfcad02828a7a9b49651807f5"
-  },
-  {
-    "name": "ps5-web-file-manager",
-    "filename": "ps5-web-file-manager_v1.9.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-web-file-manager_v1.9.elf",
-    "source": "https://github.com/owendswang/ps5-web-file-manager/releases",
-    "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.9/wfm-7zip-helper.elf",
-    "description": "A file manager for PS5 with a web UI",
-    "last_update": "2026-09-16",
-    "version": "v1.9",
-    "category": "Utilities & Tools",
-    "checksum": "7a6369489143c2b8887331a7235a6a77dd5667c794c4234973f8159fed92fe24"
   },
   {
     "name": "ps5-linux-loader",
