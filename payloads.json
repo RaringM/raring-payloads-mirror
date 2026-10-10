@@ -1,15 +1,41 @@
 [
   {
     "name": "ps5upload",
-    "filename": "ps5upload_v6.7.3.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v6.7.3.elf",
+    "filename": "ps5upload_v6.8.1.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v6.8.1.elf",
     "source": "https://github.com/phantomptr/ps5upload/releases",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v6.7.3/ps5upload-6.7.3.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v6.8.1/ps5upload-6.8.1.elf",
     "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
-    "last_update": "2026-10-09",
-    "version": "v6.7.3",
+    "last_update": "2026-10-10",
+    "version": "v6.8.1",
     "category": "Networking & Servers",
-    "checksum": "468740692643ecef083da7d761169c09accec4f43b199a64df9c394ecd6b5df3"
+    "checksum": "4593fcbd6169b67a4dcbfda8f13b0f0485b9ac93adff19ab515957e2c1fa397b"
+  },
+  {
+    "name": "ShadowMountPlus",
+    "filename": "ShadowMountPlus_1.7beta5.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7beta5.elf",
+    "source": "https://github.com/drakmor/ShadowMountPlus/releases",
+    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta5/ShadowMountPlus_1.7beta5.zip",
+    "extract_file": "shadowmountplus.elf",
+    "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
+    "last_update": "2026-10-10",
+    "version": "1.7beta5",
+    "category": "Utilities & Tools",
+    "checksum": "0d54a8467ec3544e1c7b365c9f100b2bf42bf4633cb768bde7c8f16b6cfb5375"
+  },
+  {
+    "name": "slopkit",
+    "filename": "slopkit_v0.1.1.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/slopkit_v0.1.1.elf",
+    "source": "https://git.richey.dev/miles/slopkit/releases",
+    "source_direct": "https://git.richey.dev/miles/slopkit/releases/download/v0.1.1/slopkit-browser-tile.elf",
+    "asset_pattern": "browser-tile",
+    "description": "Installs the SlopKit media tile and seeds its managed offline cache.",
+    "last_update": "2026-10-10",
+    "version": "v0.1.1",
+    "category": "Loaders",
+    "checksum": "8daedb3fbfb79550d71a1007dcf37db4bac1d2cf39135e22f865548917135e59"
   },
   {
     "name": "WebKit-Autoloader-Installer",
@@ -36,19 +62,6 @@
     "checksum": "dd8bbae4cd44ed20c4cbafc74fdc3271f52b9d7888a0d4f4038a8ae05feb92a4"
   },
   {
-    "name": "ShadowMountPlus",
-    "filename": "ShadowMountPlus_1.7beta4.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7beta4.elf",
-    "source": "https://github.com/drakmor/ShadowMountPlus/releases",
-    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta4/ShadowMountPlus_1.7beta4.zip",
-    "extract_file": "shadowmountplus.elf",
-    "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
-    "last_update": "2026-10-03",
-    "version": "1.7beta4",
-    "category": "Utilities & Tools",
-    "checksum": "fc4e5f715e76660ce34bde2adb10eaf1d069cb2cdf06f7a380896dfb62bd0c4a"
-  },
-  {
     "name": "ps5-app-dumper",
     "filename": "ps5-app-dumper_v2.10.elf",
     "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-app-dumper_v2.10.elf",
@@ -72,19 +85,6 @@
     "version": "v1.4",
     "category": "System & Jailbreak",
     "checksum": "9ec8562b3e3f6508071e280037e225371d8a6c297e74b8ae4d240e357ee38eca"
-  },
-  {
-    "name": "slopkit",
-    "filename": "slopkit_v0.1.0.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/slopkit_v0.1.0.elf",
-    "source": "https://git.richey.dev/miles/slopkit/releases",
-    "source_direct": "https://git.richey.dev/miles/slopkit/releases/download/v0.1.0/slopkit-browser-tile.elf",
-    "asset_pattern": "browser-tile",
-    "description": "Installs the SlopKit media tile and seeds its managed offline cache.",
-    "last_update": "2026-10-02",
-    "version": "v0.1.0",
-    "category": "Loaders",
-    "checksum": "1293fe0ed9018e7acaa2e9db8c173c8964d92ec44ba9145a9ef3e286c0b750f3"
   },
   {
     "name": "CheatRunner",
