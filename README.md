@@ -7,7 +7,7 @@ This repository contains an automated mirror of useful payloads for the PlayStat
 <!-- PAYLOADS_START -->
 | Payload | Version | Description | Last Updated | Source | Download |
 | --- | --- | --- | --- | --- | --- |
-| **ps5upload** | `v7.0.12` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-10-11` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v7.0.12.elf) |
+| **ps5upload** | `v7.0.22` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-10-12` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v7.0.22.elf) |
 | **ShadowMountPlus** | `1.7-beta5fix1` | A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles. | `2026-10-10` | [Source](https://github.com/drakmor/ShadowMountPlus/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7-beta5fix1.elf) |
 | **slopkit** | `v0.1.2` | Installs the SlopKit media tile and seeds its managed offline cache. | `2026-10-10` | [Source](https://git.richey.dev/miles/slopkit/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/slopkit_v0.1.2.elf) |
 | **CheatRunner** | `v0.18` | Web-based game cheat trainer | `2026-10-10` | [Source](https://github.com/notmaj0r/CheatRunner/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/CheatRunner_v0.18.elf) |

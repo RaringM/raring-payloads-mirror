@@ -342,5 +342,9 @@
   "ps5upload_v6.8.2.elf": {
     "download_count": 0,
     "deleted_at": "2026-10-12"
+  },
+  "ps5upload_v7.0.12.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-13"
   }
 }
