@@ -1,15 +1,52 @@
 [
   {
+    "name": "ShadowMountPlus",
+    "filename": "ShadowMountPlus_1.7beta7.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7beta7.elf",
+    "source": "https://github.com/drakmor/ShadowMountPlus/releases",
+    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta7/ShadowMountPlus_1.7beta7.zip",
+    "extract_file": "shadowmountplus.elf",
+    "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
+    "last_update": "2026-10-21",
+    "version": "1.7beta7",
+    "category": "Utilities & Tools",
+    "checksum": "a8f9d7f76e8749912508ade0cd5c78076b5bbf1271813c78c80c3d3d9d4777ee"
+  },
+  {
     "name": "ps5upload",
-    "filename": "ps5upload_v7.1.5.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v7.1.5.elf",
+    "filename": "ps5upload_v7.1.10.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v7.1.10.elf",
     "source": "https://github.com/phantomptr/ps5upload/releases",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v7.1.5/ps5upload-7.1.5.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v7.1.10/ps5upload-7.1.10.elf",
     "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
-    "last_update": "2026-10-18",
-    "version": "v7.1.5",
+    "last_update": "2026-10-20",
+    "version": "v7.1.10",
     "category": "Networking & Servers",
-    "checksum": "1d72cb537e93546168a9a6dabd1c535fb96f997d4d921c99b3f8fe32d91a471c"
+    "checksum": "0025ee8d5ac9b660e8bc0ee98e42675ddd69b39c58ce71ff5ac0fb97de1a6040"
+  },
+  {
+    "name": "ps5-web-file-manager",
+    "filename": "ps5-web-file-manager_v1.11b.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-web-file-manager_v1.11b.elf",
+    "source": "https://github.com/owendswang/ps5-web-file-manager/releases",
+    "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.11b/wfm-7zip-helper.elf",
+    "description": "A file manager for PS5 with a web UI",
+    "last_update": "2026-10-19",
+    "version": "v1.11b",
+    "category": "Utilities & Tools",
+    "checksum": "dd8bbae4cd44ed20c4cbafc74fdc3271f52b9d7888a0d4f4038a8ae05feb92a4"
+  },
+  {
+    "name": "pldmgr",
+    "filename": "pldmgr_v0.6.3.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/pldmgr_v0.6.3.elf",
+    "source": "https://github.com/itsPLK/pldmgr/releases",
+    "source_direct": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.3/pldmgr_v0.6.3.elf",
+    "description": "A modern, web-based dashboard to easily manage, import, and automatically load payloads on your PS5.",
+    "last_update": "2026-10-19",
+    "version": "v0.6.3",
+    "category": "Utilities & Tools",
+    "checksum": "2a42054fd9725e1d9595ff4add95abc30e5b49446fcdcb96c06775a376a841c4"
   },
   {
     "name": "garlic-savemgr",
@@ -22,43 +59,6 @@
     "version": "v1.14.0",
     "category": "Utilities & Tools",
     "checksum": "0b96822e3f554666b7fa4ead673c60ef602e5534a9f01a45e94d0580bd6e9edd"
-  },
-  {
-    "name": "ps5-web-file-manager",
-    "filename": "ps5-web-file-manager_v1.11.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-web-file-manager_v1.11.elf",
-    "source": "https://github.com/owendswang/ps5-web-file-manager/releases",
-    "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.11/wfm-7zip-helper.elf",
-    "description": "A file manager for PS5 with a web UI",
-    "last_update": "2026-10-17",
-    "version": "v1.11",
-    "category": "Utilities & Tools",
-    "checksum": "dd8bbae4cd44ed20c4cbafc74fdc3271f52b9d7888a0d4f4038a8ae05feb92a4"
-  },
-  {
-    "name": "pldmgr",
-    "filename": "pldmgr_v0.6.1.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/pldmgr_v0.6.1.elf",
-    "source": "https://github.com/itsPLK/pldmgr/releases",
-    "source_direct": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.1/pldmgr_v0.6.1.elf",
-    "description": "A modern, web-based dashboard to easily manage, import, and automatically load payloads on your PS5.",
-    "last_update": "2026-10-14",
-    "version": "v0.6.1",
-    "category": "Utilities & Tools",
-    "checksum": "5165cbe4c13360828bd0f5d558cdbb9e2d55b0660b1dc7f7a58d3f4ee9e23285"
-  },
-  {
-    "name": "ShadowMountPlus",
-    "filename": "ShadowMountPlus_1.7-beta5fix1.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7-beta5fix1.elf",
-    "source": "https://github.com/drakmor/ShadowMountPlus/releases",
-    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7-beta5fix1/ShadowMountPlus_1.7-beta5fix1.zip",
-    "extract_file": "shadowmountplus.elf",
-    "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
-    "last_update": "2026-10-10",
-    "version": "1.7-beta5fix1",
-    "category": "Utilities & Tools",
-    "checksum": "e85fd63b705498488f39c09c9aea6f9fa22e0df2e932865de49a8cedf25172d5"
   },
   {
     "name": "slopkit",

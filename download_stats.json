@@ -378,5 +378,21 @@
   "ps5upload_v7.0.34.elf": {
     "download_count": 0,
     "deleted_at": "2026-10-19"
+  },
+  "pldmgr_v0.6.1.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-21"
+  },
+  "ps5upload_v7.1.5.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-21"
+  },
+  "ps5-web-file-manager_v1.11.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-21"
+  },
+  "ShadowMountPlus_1.7-beta5fix1.elf": {
+    "download_count": 2,
+    "deleted_at": "2026-10-21"
   }
 }
