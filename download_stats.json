@@ -418,5 +418,25 @@
   "ShadowMountPlus_1.7beta7.elf": {
     "download_count": 1,
     "deleted_at": "2026-10-27"
+  },
+  "ps5upload_v8.3.0.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "ps5-web-file-manager_v1.12.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "ShadowMountPlus_1.7beta8.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-10-31"
+  },
+  "WebKit-Autoloader-Installer_v0.6.1.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "zftpd_v1.6.0.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-10-31"
   }
 }

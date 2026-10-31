@@ -1,40 +1,65 @@
 [
   {
     "name": "ps5upload",
-    "filename": "ps5upload_v8.3.0.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v8.3.0.elf",
+    "filename": "ps5upload_v10.0.0.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5upload_v10.0.0.elf",
     "source": "https://github.com/phantomptr/ps5upload/releases",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v8.3.0/ps5upload-8.3.0.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v10.0.0/ps5upload-10.0.0.elf",
     "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
-    "last_update": "2026-10-26",
-    "version": "v8.3.0",
+    "last_update": "2026-10-30",
+    "version": "v10.0.0",
     "category": "Networking & Servers",
-    "checksum": "9fe5785c63382b2d3c6eb131b14b7027a6c7cf0fcac011ba26cc331051e44a13"
+    "checksum": "493d155cbcce86784cee589824f2f3e112e6a8d702afaf5adbc35c73b33ecb4a"
   },
   {
     "name": "ShadowMountPlus",
-    "filename": "ShadowMountPlus_1.7beta8.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7beta8.elf",
+    "filename": "ShadowMountPlus_1.7beta11.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ShadowMountPlus_1.7beta11.elf",
     "source": "https://github.com/drakmor/ShadowMountPlus/releases",
-    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta8/ShadowMountPlus_1.7beta8.zip",
+    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta11/ShadowMountPlus_1.7beta11.zip",
     "extract_file": "shadowmountplus.elf",
     "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
-    "last_update": "2026-10-26",
-    "version": "1.7beta8",
+    "last_update": "2026-10-29",
+    "version": "1.7beta11",
     "category": "Utilities & Tools",
-    "checksum": "7163472217a2390f5bcbe3b61a96963976f7b7bd84d960b8d926f35b9cbecf28"
+    "checksum": "08c843018750bef013fe3a4de5f80c5c9738c6c2dafa2406e6b6e68d7585f3da"
   },
   {
     "name": "ps5-web-file-manager",
-    "filename": "ps5-web-file-manager_v1.12.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-web-file-manager_v1.12.elf",
+    "filename": "ps5-web-file-manager_v1.13-rc1.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-web-file-manager_v1.13-rc1.elf",
     "source": "https://github.com/owendswang/ps5-web-file-manager/releases",
-    "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.12/wfm-7zip-helper.elf",
+    "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.13-rc1/wfm-7zip-helper.elf",
     "description": "A file manager for PS5 with a web UI",
-    "last_update": "2026-10-22",
-    "version": "v1.12",
+    "last_update": "2026-10-29",
+    "version": "v1.13-rc1",
     "category": "Utilities & Tools",
     "checksum": "6acc2972d358dfc92b5ac66cf8cb9ca8613c096bde56ce790077a6831fb17825"
+  },
+  {
+    "name": "WebKit-Autoloader-Installer",
+    "filename": "WebKit-Autoloader-Installer_v0.6.2.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/WebKit-Autoloader-Installer_v0.6.2.elf",
+    "source": "https://github.com/itsPLK/ps5-webkit-autoloader/releases",
+    "source_direct": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.6.2/webkit-autoloader-installer_v0.6.2.elf",
+    "description": "Installs WebKit Autoloader on homescreen (FW 1.00-5.50 & 9.00-12.00)",
+    "last_update": "2026-10-28",
+    "version": "v0.6.2",
+    "category": "Loaders",
+    "checksum": "27fd335764270716972faea399a5cc7810b9e49a21abf4966d9759580756cb19"
+  },
+  {
+    "name": "zftpd",
+    "filename": "zftpd_v1.7.0.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/zftpd_v1.7.0.elf",
+    "source": "https://github.com/seregonwar/zftpd/releases",
+    "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.7.0/zftpd-ps5-zhttp-v1.7.0.elf",
+    "asset_pattern": "zhttp",
+    "description": "Zero-copy FTP/HTTP Server",
+    "last_update": "2026-10-28",
+    "version": "v1.7.0",
+    "category": "Networking & Servers",
+    "checksum": "8f78ac0cde64a0744b82663d4a6bf8c1d7e937876dceddc219a21164578bd96e"
   },
   {
     "name": "garlic-savemgr",
@@ -98,18 +123,6 @@
     "checksum": "4ae1ea4e37b2e67d5487355ddf671f166861ed6dceea348c048ad060770c0140"
   },
   {
-    "name": "WebKit-Autoloader-Installer",
-    "filename": "WebKit-Autoloader-Installer_v0.6.1.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/WebKit-Autoloader-Installer_v0.6.1.elf",
-    "source": "https://github.com/itsPLK/ps5-webkit-autoloader/releases",
-    "source_direct": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.6.1/webkit-autoloader-installer_v0.6.1.elf",
-    "description": "Installs WebKit Autoloader on homescreen (FW 1.00-5.50 & 9.00-12.00)",
-    "last_update": "2026-10-08",
-    "version": "v0.6.1",
-    "category": "Loaders",
-    "checksum": "f662c75a502e4f1bc41b055dcb490625f8222c499ce437dc80f439a3a279e93f"
-  },
-  {
     "name": "ps5-app-dumper",
     "filename": "ps5-app-dumper_v2.10.elf",
     "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-app-dumper_v2.10.elf",
@@ -133,19 +146,6 @@
     "version": "v1.4",
     "category": "System & Jailbreak",
     "checksum": "9ec8562b3e3f6508071e280037e225371d8a6c297e74b8ae4d240e357ee38eca"
-  },
-  {
-    "name": "zftpd",
-    "filename": "zftpd_v1.6.0.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/zftpd_v1.6.0.elf",
-    "source": "https://github.com/seregonwar/zftpd/releases",
-    "source_direct": "https://github.com/seregonwar/zftpd/releases/download/v1.6.0/zftpd-ps5-zhttp-v1.6.0.elf",
-    "asset_pattern": "zhttp",
-    "description": "Zero-copy FTP/HTTP Server",
-    "last_update": "2026-09-30",
-    "version": "v1.6.0",
-    "category": "Networking & Servers",
-    "checksum": "fc59b60aab2dce9a8bae385c106bfa174048d765c826101355f1f010a789b497"
   },
   {
     "name": "ps5debug-NG",
