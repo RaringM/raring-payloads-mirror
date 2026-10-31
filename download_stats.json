@@ -438,5 +438,109 @@
   "zftpd_v1.6.0.elf": {
     "download_count": 1,
     "deleted_at": "2026-10-31"
+  },
+  "BackPork_0.1.elf": {
+    "download_count": 2,
+    "deleted_at": "2026-10-31"
+  },
+  "BFpilot_v0.4.4.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "CheatRunner_v0.18.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-10-31"
+  },
+  "elfldr_v0.27.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "etaHEN_2.5B.bin": {
+    "download_count": 2,
+    "deleted_at": "2026-10-31"
+  },
+  "ftpsrv-drakmor_1.16-ng-stable.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-10-31"
+  },
+  "ftpsrv_v0.21.1.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-10-31"
+  },
+  "garlic-savemgr_v1.14.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "klogsrv_v0.9.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "kstuff-lite-dr_1.2-dr-test1.elf": {
+    "download_count": 2,
+    "deleted_at": "2026-10-31"
+  },
+  "kstuff-lite_v1.11.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-10-31"
+  },
+  "kstuff-toggle_0.6.elf": {
+    "download_count": 2,
+    "deleted_at": "2026-10-31"
+  },
+  "kstuff_v1.6.7.elf": {
+    "download_count": 2,
+    "deleted_at": "2026-10-31"
+  },
+  "Lapy-JB-Daemon_v1.2.elf": {
+    "download_count": 4,
+    "deleted_at": "2026-10-31"
+  },
+  "nanoDNS_0.4.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-10-31"
+  },
+  "pldmgr_v0.6.3.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "ps5-app-dumper_v2.10.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "ps5debug-NG_1.3.2.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "ps5-linux-loader_v2.5.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "ps5upload_v10.0.0.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "ps5-web-file-manager_v1.13-rc1.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "ShadowMountPlus_1.7beta11.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-10-31"
+  },
+  "shsrv_v0.20.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "WebKit-Autoloader-Installer_v0.6.2.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "websrv_v0.34.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
+  },
+  "zftpd_v1.7.0.elf": {
+    "download_count": 0,
+    "deleted_at": "2026-10-31"
   }
 }
