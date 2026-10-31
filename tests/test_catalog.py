@@ -44,6 +44,12 @@ class CatalogTests(unittest.TestCase):
             with self.assertRaises(ValueError):catalog.assign_icon(entry,image)
             self.assertEqual(entry, {'name':'One'})
             self.assertFalse(Path('icons.json').exists())
+    def test_prune_icons_keeps_only_referenced(self):
+        first, second = {'name':'One'}, {'name':'Two'}
+        catalog.assign_icon(first, 'data:image/png;base64,aGVsbG8=')
+        catalog.assign_icon(second, 'data:image/png;base64,d29ybGQ=')
+        catalog.save_catalog([first]); catalog.prune_icons([first])
+        self.assertEqual(set(catalog.load_icons()), {first['icon_key']})
     def test_load_catalog_handles_wrapped_and_bare_formats(self):
         Path('payloads.json').write_text(json.dumps([{'name': 'One'}]))
         self.assertEqual(catalog.load_catalog(), [{'name': 'One'}])

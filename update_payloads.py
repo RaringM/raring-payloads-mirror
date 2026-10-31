@@ -11,10 +11,11 @@ import zipfile
 import tempfile
 import shutil
 from datetime import datetime
-from catalog import load_catalog, save_catalog
+from catalog import load_catalog, save_catalog, prune_icons
 
 JSON_FILE = "payloads.json"
 PAYLOADS_DIR = "payloads"
+STATIC_DIR = "static"
 STATS_FILE = "download_stats.json"
 
 # Forgejo mirror configuration. The runner's server URL may be an internal or
@@ -223,7 +224,7 @@ def calculate_checksum(filepath):
         return None
 
 def reorder_item(item):
-    order = ["name", "filename", "url", "source", "source_direct", "asset_pattern", "extract_file", "description", "last_update", "version", "category", "checksum", "icon_key"]
+    order = ["name", "filename", "url", "source", "source_direct", "asset_pattern", "extract_file", "description", "last_update", "version", "category", "checksum", "icon_key", "static"]
     new_item = {}
     for key in order:
         if key in item:
@@ -249,13 +250,14 @@ def update_readme():
         version = item.get("version", "Unknown")
         description = item.get("description", "")
         last_update = item.get("last_update", "Unknown")
-        source = item.get("source", "#")
+        source = item.get("source")
         url = item.get("url", "#")
         
         if not description:
             description = "No description provided."
             
-        table_rows.append(f"| **{name}** | `{version}` | {description} | `{last_update}` | [Source]({source}) | [Download]({url}) |")
+        source_cell = f"[Source]({source})" if item.get("source") else "Manual upload"
+        table_rows.append(f"| **{name}** | `{version}` | {description} | `{last_update}` | {source_cell} | [Download]({url}) |")
         
     table_content = "\n".join(table_rows)
     readme_path = "README.md"
@@ -367,6 +369,22 @@ def cleanup_and_record_stats():
         print(f"Error cleaning up release assets: {e}")
 
 
+def publish_static_payload(item, mirror_assets):
+    # Static payloads have no upstream release to track: the binary is
+    # committed under static/ and updated by hand (see add_static_payload.py).
+    filename = item.get("filename")
+    static_path = os.path.join(STATIC_DIR, filename or "")
+    print(f"Checking static payload {item.get('name')}...")
+    if not filename or not os.path.isfile(static_path):
+        print(f"  Error: {static_path} is missing; leaving entry unchanged.")
+        return
+    item["checksum"] = calculate_checksum(static_path)
+    if filename in mirror_assets:
+        print(f"  Already published ({item.get('version')})")
+        return
+    print(f"  Staging {filename} for upload...")
+    shutil.copyfile(static_path, os.path.join(PAYLOADS_DIR, filename))
+
 def update_payloads():
     os.makedirs(PAYLOADS_DIR, exist_ok=True)
     payloads = load_catalog()
@@ -378,10 +396,14 @@ def update_payloads():
 
     updated = False
     for item in payloads:
+        if item.get("static"):
+            publish_static_payload(item, mirror_assets)
+            continue
+
         source = item.get("source")
         if not source:
             continue
-            
+
         domain, owner, repo_name = get_repo_info(source)
         if not owner:
             continue
@@ -541,6 +563,7 @@ def update_payloads():
     payloads = [reorder_item(p) for p in payloads]
     
     save_catalog(payloads)
+    prune_icons(payloads)
     
     if updated:
         print(f"\nSuccessfully updated files and sorted {JSON_FILE}")

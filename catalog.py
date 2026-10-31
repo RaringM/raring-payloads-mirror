@@ -61,3 +61,13 @@ def assign_icon(payload, data):
     atomic_json(ICONS, {'icons': icons})
     payload.pop('icon', None)
     payload['icon_key'] = key
+
+def prune_icons(payloads):
+    """Drop icons no payload references any more (call after save_catalog)."""
+    if not ICONS.exists():
+        return
+    used = {p.get('icon_key') for p in payloads}
+    icons = load_icons()
+    kept = {k: v for k, v in icons.items() if k in used}
+    if len(kept) != len(icons):
+        atomic_json(ICONS, {'icons': kept})

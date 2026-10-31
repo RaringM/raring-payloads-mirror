@@ -17,12 +17,11 @@ https://git.richey.dev/miles/raring-payloads-mirror/raw/branch/main/payloads_v2.
 <!-- PAYLOADS_START -->
 | Payload | Version | Description | Last Updated | Source | Download |
 | --- | --- | --- | --- | --- | --- |
+| **kstuff-lite-dr-fpkg** | `v1.13-test8-fast` | drakmor's kstuff-lite build with fake PKG support (v1.13 test8, fast) | `2026-10-31` | Manual upload | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/kstuff-lite-dr-fpkg_v1.13-test8-fast.elf) |
+| **nexHEN** | `v1.00-RC5` | Homebrew enabler (HEN) payload for PS5 | `2026-10-31` | Manual upload | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/nexHEN_v1.00-RC5.elf) |
 | **slopkit** | `v0.1.2` | Installs the SlopKit media tile and seeds its managed offline cache. | `2026-10-10` | [Source](https://git.richey.dev/miles/slopkit/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/slopkit_v0.1.2.elf) |
 | **ps5-gtav-menu** | `v0.2.0` | GTA V mod menu daemon for PS5 (standalone build) | `2026-10-10` | [Source](https://github.com/RaringM/ps5-gtav-menu/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-gtav-menu_v0.2.0.elf) |
 | **np-fake-signin** | `v1.4` | Fake PlayStation Network sign-in payload for offline play | `2026-10-02` | [Source](https://git.etawen.dev/earthonion/np-fake-signin/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/np-fake-signin_v1.4.elf) |
-| **kstuff-lite-dr** | `1.2-dr-test1` | drakmor's fork of kstuff-lite | `2026-05-31` | [Source](https://github.com/drakmor/kstuff-lite/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/kstuff-lite-dr_1.2-dr-test1.elf) |
-| **kstuff-toggle** | `0.6` | Boost homebrew game performance on your PS5 by disabling Kstuff after launching the game. | `2026-05-07` | [Source](https://github.com/EchoStretch/kstuff-toggle/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/kstuff-toggle_0.6.elf) |
-| **kstuff** | `v1.6.7` | Dynamically patches the PS5 kernel to bypass security | `2026-01-04` | [Source](https://github.com/EchoStretch/kstuff/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/kstuff_v1.6.7.elf) |
 <!-- PAYLOADS_END -->
 
 ## Support & Suggestions
@@ -41,3 +40,14 @@ data before saving the catalog reference. Updating payload releases preserves
 these references. Payload Manager caches icon catalogs separately for seven days.
 
 Icon tooling (`set_icon.py`, `add_payload.py`) needs Pillow: `pip install pillow`.
+
+## Static payloads
+
+Some payloads have no public release to track. Their binaries live in `static/` and are marked `"static": true` in the catalog. To add or update one:
+
+```
+python3 add_static_payload.py path/to/file.elf --name <name> --version <version> \
+    [--description "..."] [--category "..."] [--author ...] [--icon @github-user]
+```
+
+This copies the file to `static/<name>_<version>.elf`, removes the previous version's file and updates the catalog. Commit the result; the next workflow run uploads the new file and removes the old one from the release.
