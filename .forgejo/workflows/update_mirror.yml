@@ -4,6 +4,16 @@ on:
   schedule:
     - cron: '0 0 * * *' # Daily at midnight UTC
   workflow_dispatch: # Manual trigger
+  push:
+    # Publish new/changed payloads as soon as they are committed, so the
+    # catalog never points at release assets that haven't been uploaded yet.
+    # (The bot's own commits use the automatic token and don't retrigger.)
+    branches: [main]
+    paths:
+      - 'payloads.json'
+      - 'static/**'
+      - '*.py'
+      - '.forgejo/workflows/update_mirror.yml'
 
 jobs:
   update-mirror:
