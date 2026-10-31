@@ -32,10 +32,6 @@ USER_AGENT = "ps5-payloads-mirror-bot"
 # Optional token to raise GitHub's 60/hr anonymous API limit for upstream reads.
 GH_UPSTREAM_TOKEN = os.environ.get("GH_UPSTREAM_TOKEN")
 
-# Payloads (matched by their "name") that should also track pre-releases. The
-# /releases/latest endpoint skips pre-releases, so names listed here fetch the
-# full release list and pick the newest entry instead. Add more names as needed.
-PRERELEASE_PAYLOADS = {"ShadowMountPlus"}
 
 def get_repo_info(url):
     # Extract domain, owner and repo from various Git URL formats
@@ -224,7 +220,7 @@ def calculate_checksum(filepath):
         return None
 
 def reorder_item(item):
-    order = ["name", "filename", "url", "source", "source_direct", "asset_pattern", "extract_file", "description", "last_update", "version", "category", "checksum", "icon_key", "static"]
+    order = ["name", "filename", "url", "source", "source_direct", "asset_pattern", "extract_file", "description", "last_update", "version", "category", "checksum", "icon_key", "static", "prerelease"]
     new_item = {}
     for key in order:
         if key in item:
@@ -408,7 +404,9 @@ def update_payloads():
         if not owner:
             continue
             
-        include_prerelease = item.get("name") in PRERELEASE_PAYLOADS
+        # /releases/latest skips pre-releases; entries with "prerelease": true
+        # fetch the release list and take the newest one instead.
+        include_prerelease = bool(item.get("prerelease"))
         print(f"Checking {owner}/{repo_name} on {domain}...")
         release = get_latest_release(domain, owner, repo_name, include_prerelease)
         if not release:

@@ -7,7 +7,7 @@ import tempfile
 import shutil
 from catalog import load_catalog, save_catalog, assign_icon
 from update_payloads import (
-    BASE_URL, GH_UPSTREAM_TOKEN, PAYLOADS_DIR, JSON_FILE,
+    BASE_URL, PAYLOADS_DIR, JSON_FILE, get_latest_release,
     get_repo_info, download_file, calculate_checksum, reorder_item, update_readme,
 )
 
@@ -42,16 +42,16 @@ def find_in_official_mirror(source_url):
 
 
 def fetch_latest_release(domain, owner, repo):
-    headers = {"User-Agent": "Mozilla/5.0"}
-    if domain == "github.com":
-        api_url = f"https://api.github.com/repos/{owner}/{repo}/releases/latest"
-        if GH_UPSTREAM_TOKEN:
-            headers["Authorization"] = f"Bearer {GH_UPSTREAM_TOKEN}"
-    else:
-        api_url = f"https://{domain}/api/v1/repos/{owner}/{repo}/releases/latest"
-    req = urllib.request.Request(api_url, headers=headers)
-    with urllib.request.urlopen(req) as response:
-        return json.loads(response.read().decode("utf-8"))
+    """Return (release, is_prerelease). Falls back to pre-releases when the
+    repo has no stable release yet."""
+    stable = get_latest_release(domain, owner, repo)
+    if stable:
+        return stable, False
+    print("  No stable release found; checking pre-releases...")
+    pre = get_latest_release(domain, owner, repo, include_prerelease=True)
+    if not pre:
+        raise RuntimeError("no releases found")
+    return pre, True
 
 
 def prompt_icon(source_url):
@@ -132,7 +132,7 @@ def add_payload():
 
     print(f"\nFetching latest release info for {owner}/{repo} on {domain}...")
     try:
-        release = fetch_latest_release(domain, owner, repo)
+        release, is_prerelease = fetch_latest_release(domain, owner, repo)
     except Exception as e:
         print(f"Error fetching release info: {e}")
         return
@@ -238,6 +238,8 @@ def add_payload():
     }
     if asset_pattern:
         new_item["asset_pattern"] = asset_pattern
+    if is_prerelease:
+        new_item["prerelease"] = True
     if extract_file:
         new_item["extract_file"] = extract_file
     if icon_data_uri:
