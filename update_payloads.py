@@ -11,6 +11,7 @@ import zipfile
 import tempfile
 import shutil
 from datetime import datetime
+from catalog import load_catalog, save_catalog
 
 JSON_FILE = "payloads.json"
 PAYLOADS_DIR = "payloads"
@@ -222,7 +223,7 @@ def calculate_checksum(filepath):
         return None
 
 def reorder_item(item):
-    order = ["name", "filename", "url", "source", "source_direct", "asset_pattern", "extract_file", "description", "last_update", "version", "category", "checksum"]
+    order = ["name", "filename", "url", "source", "source_direct", "asset_pattern", "extract_file", "description", "last_update", "version", "category", "checksum", "icon_key"]
     new_item = {}
     for key in order:
         if key in item:
@@ -233,11 +234,9 @@ def reorder_item(item):
     return new_item
 
 def update_readme():
-    try:
-        with open(JSON_FILE, "r") as f:
-            payloads = json.load(f)
-    except FileNotFoundError:
-        print(f"Error: {JSON_FILE} not found. Cannot update README.")
+    payloads = load_catalog()
+    if not payloads:
+        print(f"Error: {JSON_FILE} not found or empty. Cannot update README.")
         return
 
     table_rows = [
@@ -296,7 +295,7 @@ If you have suggestions for a new payload to be added or if there's an important
         else:
             print("Markers not found in README.md. Appending table at the end.")
             with open(readme_path, "a") as f:
-                f.write(f"\\n## Available Payloads\\n\\n{start_marker}\\n{table_content}\\n{end_marker}\\n")
+                f.write(f"\n## Available Payloads\n\n{start_marker}\n{table_content}\n{end_marker}\n")
 
 
 def get_mirror_assets():
@@ -315,8 +314,7 @@ def cleanup_and_record_stats():
         return
 
     try:
-        with open(JSON_FILE, "r") as f:
-            payloads = json.load(f)
+        payloads = load_catalog()
         expected_files = {p["filename"] for p in payloads if "filename" in p}
 
         release_info = forgejo_get_json(f"repos/{OWNER}/{REPO}/releases/tags/{MIRROR_TAG}")
@@ -371,11 +369,9 @@ def cleanup_and_record_stats():
 
 def update_payloads():
     os.makedirs(PAYLOADS_DIR, exist_ok=True)
-    try:
-        with open(JSON_FILE, "r") as f:
-            payloads = json.load(f)
-    except FileNotFoundError:
-        print(f"Error: {JSON_FILE} not found.")
+    payloads = load_catalog()
+    if not payloads:
+        print(f"Error: {JSON_FILE} not found or empty.")
         return
 
     mirror_assets = get_mirror_assets()
@@ -384,11 +380,6 @@ def update_payloads():
     for item in payloads:
         source = item.get("source")
         if not source:
-            # Handle ps5debug case
-            if item.get("name") == "ps5debug":
-                if not item["url"].startswith(BASE_URL):
-                     item["url"] = f"{BASE_URL}/{item['filename']}"
-                     updated = True
             continue
             
         domain, owner, repo_name = get_repo_info(source)
@@ -411,17 +402,19 @@ def update_payloads():
         
         def score_asset(name):
             name_lower = name.lower()
-            
+
+            # asset_pattern filters first so it also applies to zip assets
+            # (e.g. picking the standalone zip out of several variants).
+            if asset_pattern and not re.search(asset_pattern, name, re.IGNORECASE):
+                return -1
+
             # If we already have extract_file, we might be looking for a zip
             if has_extract and name.endswith(".zip"):
                 return 20
-                
-            if not (name.endswith(".elf") or name.endswith(".bin") or (has_extract and name.endswith(".zip"))):
+
+            if not (name.endswith(".elf") or name.endswith(".bin")):
                 if not name.endswith(preferred_ext):
                     return -1
-            
-            if asset_pattern and not re.search(asset_pattern, name, re.IGNORECASE):
-                return -1
             
             score = 0
             if name.endswith(preferred_ext):
@@ -547,8 +540,7 @@ def update_payloads():
     payloads.sort(key=lambda x: x.get("last_update", ""), reverse=True)
     payloads = [reorder_item(p) for p in payloads]
     
-    with open(JSON_FILE, "w") as f:
-        json.dump(payloads, f, indent=2)
+    save_catalog(payloads)
     
     if updated:
         print(f"\nSuccessfully updated files and sorted {JSON_FILE}")

@@ -1,255 +1,256 @@
 import json
 import re
-import hashlib
 import urllib.request
-import sys
 import os
 import zipfile
 import tempfile
 import shutil
-from datetime import datetime
-from update_payloads import update_readme
+from catalog import load_catalog, save_catalog, assign_icon
+from update_payloads import (
+    BASE_URL, GH_UPSTREAM_TOKEN, PAYLOADS_DIR, JSON_FILE,
+    get_repo_info, download_file, calculate_checksum, reorder_item, update_readme,
+)
 
-JSON_FILE = "payloads.json"
-PAYLOADS_DIR = "payloads"
+# The official mirror. Payloads already published there are skipped here so
+# Payload Manager users with both sources don't see duplicates.
+OFFICIAL_CATALOG_URL = "https://raw.githubusercontent.com/itsPLK/ps5-payloads-mirror/main/payloads.json"
 
-# Forgejo mirror configuration (see update_payloads.py). Do not use the runner's
-# server URL for public links because it may be an internal or legacy hostname.
-PUBLIC_SERVER_URL = os.environ.get("MIRROR_PUBLIC_URL", "https://git.richey.dev").rstrip("/")
-OWNER, REPO = os.environ.get("GITHUB_REPOSITORY", "miles/raring-payloads-mirror").split("/", 1)
-MIRROR_TAG = "payloads-mirror"
-BASE_URL = f"{PUBLIC_SERVER_URL}/{OWNER}/{REPO}/releases/download/{MIRROR_TAG}"
-GH_UPSTREAM_TOKEN = os.environ.get("GH_UPSTREAM_TOKEN")
 
-def get_repo_info(url):
-    match = re.search(r"https?://([^/]+)/([^/]+)/([^/]+)", url)
-    if match:
-        domain = match.group(1)
-        owner = match.group(2)
-        repo = match.group(3).rstrip('/')
-        return domain, owner, repo
-    return None, None, None
+def repo_key(url):
+    domain, owner, repo = get_repo_info(url or "")
+    if not owner:
+        return None
+    return f"{domain}/{owner}/{repo}".lower()
 
-def download_file(url, filename):
-    if not os.path.exists(PAYLOADS_DIR):
-        os.makedirs(PAYLOADS_DIR)
-    
-    filepath = os.path.join(PAYLOADS_DIR, filename)
-    print(f"  Downloading {filename}...")
+
+def find_in_official_mirror(source_url):
+    """Return the official mirror entry with the same source repo, if any."""
     try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(req) as response:
-            with open(filepath, 'wb') as f:
-                f.write(response.read())
-        return True
+        req = urllib.request.Request(OFFICIAL_CATALOG_URL, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as response:
+            official = json.loads(response.read().decode("utf-8"))
     except Exception as e:
-        print(f"  Error downloading {filename}: {e}")
-        return False
+        print(f"  Warning: could not fetch the official mirror catalog ({e}); skipping duplicate check.")
+        return None
+    if isinstance(official, dict):
+        official = official.get("payloads", [])
+    key = repo_key(source_url)
+    for entry in official:
+        if repo_key(entry.get("source")) == key:
+            return entry
+    return None
 
-def calculate_checksum(filepath):
-    sha256 = hashlib.sha256()
+
+def fetch_latest_release(domain, owner, repo):
+    headers = {"User-Agent": "Mozilla/5.0"}
+    if domain == "github.com":
+        api_url = f"https://api.github.com/repos/{owner}/{repo}/releases/latest"
+        if GH_UPSTREAM_TOKEN:
+            headers["Authorization"] = f"Bearer {GH_UPSTREAM_TOKEN}"
+    else:
+        api_url = f"https://{domain}/api/v1/repos/{owner}/{repo}/releases/latest"
+    req = urllib.request.Request(api_url, headers=headers)
+    with urllib.request.urlopen(req) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def prompt_icon(source_url):
+    """Ask for an icon, offering the same suggestion set_icon.py uses."""
+    from set_icon import get_suggested_icon
+    suggestion = get_suggested_icon({"source": source_url})
+    prompt = "Icon URL, file path, or @owner (optional"
+    if suggestion:
+        prompt += f", Enter for suggested: {suggestion}, '-' to skip"
+    else:
+        prompt += ", Enter to skip"
+    icon_input = input(prompt + "): ").strip()
+    if icon_input == "-":
+        return None
+    if not icon_input:
+        icon_input = suggestion
+    if not icon_input:
+        return None
     try:
-        with open(filepath, 'rb') as f:
-            while True:
-                chunk = f.read(8192)
-                if not chunk:
-                    break
-                sha256.update(chunk)
-        return sha256.hexdigest()
+        from icon_utils import convert_image_to_data_uri
+        print(f"  Processing icon from {icon_input}...")
+        data_uri = convert_image_to_data_uri(icon_input)
+        print(f"  Icon processed successfully ({len(data_uri)} chars).")
+        return data_uri
     except Exception as e:
-        print(f"  Error calculating checksum: {e}")
+        print(f"  Warning: Failed to process icon ({e}). Skipping icon.")
         return None
 
-def reorder_item(item):
-    order = ["name", "filename", "url", "source", "source_direct", "asset_pattern", "extract_file", "description", "last_update", "version", "category", "checksum"]
-    new_item = {}
-    for key in order:
-        if key in item:
-            new_item[key] = item[key]
-    for key in item:
-        if key not in new_item:
-            new_item[key] = item[key]
-    return new_item
 
 def add_payload():
     print("Add New PS5 Payload (Auto-download)")
     print("-" * 20)
-    
-    url = input("GitHub Download URL: ").strip()
+
+    url = input("Release or download URL: ").strip()
     if not url:
         print("Error: URL is required.")
         return
-        
+
     domain, owner, repo = get_repo_info(url)
     if not owner:
         print("Error: Could not parse Git domain/owner/repo from URL.")
         return
-        
+
+    source_url = f"https://{domain}/{owner}/{repo}/releases"
+    payloads = load_catalog()
+    if any(repo_key(p.get("source")) == repo_key(source_url) for p in payloads):
+        print(f"Error: A payload from {source_url} already exists in {JSON_FILE}.")
+        return
+
+    official = find_in_official_mirror(source_url)
+    if official:
+        print(f"Error: {official.get('name')} is already on the official mirror "
+              f"(itsPLK/ps5-payloads-mirror); not adding a duplicate.")
+        return
+
     description = input("Description (optional): ").strip()
 
-    try:
-        with open(JSON_FILE, "r") as f:
-            payloads = json.load(f)
-    except FileNotFoundError:
-        payloads = []
-
-    existing_categories = sorted(list(set(p.get("category", "Uncategorized") for p in payloads if "category" in p and p.get("category") != "Uncategorized")))
+    existing_categories = sorted({p["category"] for p in payloads
+                                  if p.get("category") and p["category"] != "Uncategorized"})
     if not existing_categories:
         existing_categories = ["System & Jailbreak", "Networking & Servers", "Loaders", "Utilities & Tools"]
-    
+
     print("\nAvailable Categories:")
     for i, cat in enumerate(existing_categories, 1):
         print(f"{i}. {cat}")
     print("0. Add new category")
-    
+
     cat_choice = input("Select a category number (or press Enter for Uncategorized): ").strip()
     category = "Uncategorized"
     if cat_choice.isdigit():
         idx = int(cat_choice)
         if idx == 0:
-            category = input("Enter new category name: ").strip()
+            category = input("Enter new category name: ").strip() or "Uncategorized"
         elif 1 <= idx <= len(existing_categories):
-            category = existing_categories[idx-1]
-    
+            category = existing_categories[idx - 1]
+
+    icon_data_uri = prompt_icon(source_url)
+
     print(f"\nFetching latest release info for {owner}/{repo} on {domain}...")
     try:
-        if domain == "github.com":
-            # Read GitHub upstreams via the public REST API directly (no `gh` CLI).
-            api_url = f"https://api.github.com/repos/{owner}/{repo}/releases/latest"
-            headers = {'User-Agent': 'Mozilla/5.0'}
-            if GH_UPSTREAM_TOKEN:
-                headers['Authorization'] = f"Bearer {GH_UPSTREAM_TOKEN}"
-            req = urllib.request.Request(api_url, headers=headers)
-            with urllib.request.urlopen(req) as response:
-                release = json.loads(response.read().decode('utf-8'))
-        else:
-            api_url = f"https://{domain}/api/v1/repos/{owner}/{repo}/releases/latest"
-            req = urllib.request.Request(api_url, headers={'User-Agent': 'Mozilla/5.0'})
-            with urllib.request.urlopen(req) as response:
-                release = json.loads(response.read().decode('utf-8'))
+        release = fetch_latest_release(domain, owner, repo)
     except Exception as e:
         print(f"Error fetching release info: {e}")
         return
 
+    assets = release.get("assets", [])
+    candidates = [a for a in assets if a["name"].lower().endswith((".elf", ".bin", ".zip"))]
+
     filename_match = re.search(r"/([^/]+\.(elf|bin|zip))$", url)
     original_filename = filename_match.group(1) if filename_match else None
-    
-    assets = release.get("assets", [])
+
     selected_asset = None
     if original_filename:
-        for asset in assets:
-            if asset["name"] == original_filename:
-                selected_asset = asset
-                break
-                
-    if not selected_asset and assets:
-        for asset in assets:
-            if asset["name"].endswith((".elf", ".bin")):
-                selected_asset = asset
-                break
-        if not selected_asset:
-            for asset in assets:
-                if asset["name"].endswith(".zip"):
-                    selected_asset = asset
-                    break
-                
+        selected_asset = next((a for a in assets if a["name"] == original_filename), None)
+    if not selected_asset:
+        selected_asset = (next((a for a in candidates if a["name"].endswith((".elf", ".bin"))), None)
+                          or next((a for a in candidates if a["name"].endswith(".zip")), None))
     if not selected_asset:
         print("Error: Could not find a suitable .elf, .bin or .zip asset in the latest release.")
         return
 
-    source_url = f"https://{domain}/{owner}/{repo}/releases"
-    if any(p.get("source") == source_url for p in payloads):
-        print(f"Error: A payload from {source_url} already exists in the JSON.")
-        return
+    # With several candidate assets, the updater needs a pattern to keep
+    # picking the same one in future releases.
+    asset_pattern = None
+    if len(candidates) > 1:
+        print(f"  Release has multiple candidate assets: {', '.join(a['name'] for a in candidates)}")
+        print(f"  Selected: {selected_asset['name']}")
+        asset_pattern = input("  Regex to always select this asset in future releases "
+                              "(e.g. 'standalone\\.zip$', Enter to skip): ").strip() or None
+        if asset_pattern and not re.search(asset_pattern, selected_asset["name"], re.IGNORECASE):
+            print("Error: asset_pattern does not match the selected asset.")
+            return
 
     gh_url = selected_asset["browser_download_url"]
     new_version = release["tag_name"]
     is_zip = selected_asset["name"].endswith(".zip")
-    
+
     if is_zip:
-        ext = "elf" # Default for zip extraction
+        ext = "elf"  # Default for zip extraction
     else:
         ext = selected_asset["name"].rsplit('.', 1)[1] if '.' in selected_asset["name"] else "bin"
-        
+
     # Format: repo_name_version.ext
     filename = f"{repo}_{new_version}.{ext}"
     filepath = os.path.join(PAYLOADS_DIR, filename)
-    
+    os.makedirs(PAYLOADS_DIR, exist_ok=True)
+
     extract_file = None
     if is_zip:
         print(f"  Detected ZIP archive: {selected_asset['name']}")
         with tempfile.NamedTemporaryFile(delete=False) as tmp_file:
             tmp_path = tmp_file.name
-            
-        print(f"  Downloading zip to temporary file...")
+        print("  Downloading zip to temporary file...")
         try:
             req = urllib.request.Request(gh_url, headers={'User-Agent': 'Mozilla/5.0'})
             with urllib.request.urlopen(req) as response:
                 with open(tmp_path, 'wb') as f:
                     f.write(response.read())
-            
+
             with zipfile.ZipFile(tmp_path, 'r') as z:
                 elf_files = [f for f in z.namelist() if f.lower().endswith('.elf')]
                 print(f"  Files inside zip: {', '.join(z.namelist())}")
-                
+
                 extract_file = input(f"  Path inside zip to extract the .elf (found: {', '.join(elf_files)}): ").strip()
                 if not extract_file:
                     if len(elf_files) == 1:
-                        extract_path = elf_files[0]
-                        print(f"  Auto-selecting: {extract_path}")
-                        extract_file = extract_path
+                        extract_file = elf_files[0]
+                        print(f"  Auto-selecting: {extract_file}")
                     elif len(elf_files) > 1:
-                        print(f"  Error: Multiple .elf files found in zip, please specify one.")
-                        os.remove(tmp_path)
+                        print("  Error: Multiple .elf files found in zip, please specify one.")
                         return
                     else:
-                        print(f"  Error: No .elf files found in zip.")
-                        os.remove(tmp_path)
+                        print("  Error: No .elf files found in zip.")
                         return
-                
-                if not os.path.exists(PAYLOADS_DIR):
-                    os.makedirs(PAYLOADS_DIR)
-                
+
                 print(f"  Extracting {extract_file} to {filename}...")
                 with z.open(extract_file) as source, open(filepath, 'wb') as target:
                     shutil.copyfileobj(source, target)
-            os.remove(tmp_path)
             success = True
         except Exception as e:
             print(f"  Error processing zip: {e}")
+            return
+        finally:
             if os.path.exists(tmp_path):
                 os.remove(tmp_path)
-            return
     else:
         success = download_file(gh_url, filename)
 
-    if success:
-        new_item = {
-            "name": repo,
-            "filename": filename,
-            "url": f"{BASE_URL}/{filename}",
-            "source": source_url,
-            "source_direct": gh_url,
-            "description": description,
-            "last_update": release["published_at"][:10],
-            "version": new_version,
-            "category": category,
-            "checksum": calculate_checksum(filepath)
-        }
-        if extract_file:
-            new_item["extract_file"] = extract_file
-        
-        payloads.append(new_item)
-        payloads.sort(key=lambda x: x.get("last_update", ""), reverse=True)
-        payloads = [reorder_item(p) for p in payloads]
-        
-        with open(JSON_FILE, "w") as f:
-            json.dump(payloads, f, indent=2)
-            
-        print(f"\nSuccessfully added and downloaded {repo} to {JSON_FILE}")
-        update_readme()
-    else:
+    if not success:
         print("\nFailed to download the payload.")
+        return
+
+    new_item = {
+        "name": repo,
+        "filename": filename,
+        "url": f"{BASE_URL}/{filename}",
+        "source": source_url,
+        "source_direct": gh_url,
+        "description": description,
+        "last_update": release["published_at"][:10],
+        "version": new_version,
+        "category": category,
+        "checksum": calculate_checksum(filepath),
+    }
+    if asset_pattern:
+        new_item["asset_pattern"] = asset_pattern
+    if extract_file:
+        new_item["extract_file"] = extract_file
+    if icon_data_uri:
+        # Publishes icons.json before the catalog references the key.
+        assign_icon(new_item, icon_data_uri)
+
+    payloads.append(new_item)
+    payloads.sort(key=lambda x: x.get("last_update", ""), reverse=True)
+    save_catalog([reorder_item(p) for p in payloads])
+
+    print(f"\nSuccessfully added and downloaded {repo} to {JSON_FILE}")
+    update_readme()
+
 
 if __name__ == "__main__":
     add_payload()

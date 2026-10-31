@@ -1,0 +1,89 @@
+{
+  "name": "Raring's Payloads",
+  "icons_url": "icons.json",
+  "payloads": [
+    {
+      "name": "slopkit",
+      "filename": "slopkit_v0.1.2.elf",
+      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/slopkit_v0.1.2.elf",
+      "source": "https://git.richey.dev/miles/slopkit/releases",
+      "source_direct": "https://git.richey.dev/miles/slopkit/releases/download/v0.1.2/slopkit-browser-tile.elf",
+      "asset_pattern": "browser-tile",
+      "description": "Installs the SlopKit media tile and seeds its managed offline cache.",
+      "last_update": "2026-10-10",
+      "version": "v0.1.2",
+      "category": "Loaders",
+      "checksum": "b9e9c0a904d465c4a928c622d5809361c1ba1213c52750d2c607f66c24444eb7",
+      "icon_key": "7070640a0f47edffc6b0e4757bb5bf0c0ced66d6512fa108bc6e8293acdd9af7"
+    },
+    {
+      "name": "ps5-gtav-menu",
+      "filename": "ps5-gtav-menu_v0.2.0.elf",
+      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-gtav-menu_v0.2.0.elf",
+      "source": "https://github.com/RaringM/ps5-gtav-menu/releases",
+      "source_direct": "https://github.com/RaringM/ps5-gtav-menu/releases/download/v0.2.0/GTAVMenu-universal-standalone.zip",
+      "asset_pattern": "standalone\\.zip$",
+      "extract_file": "gtav-menu-daemon.elf",
+      "description": "GTA V mod menu daemon for PS5 (standalone build)",
+      "last_update": "2026-10-10",
+      "version": "v0.2.0",
+      "category": "Utilities & Tools",
+      "checksum": "1109b8164622b38376234d964742d96ff1e1bfabc0919d677dfae66b52904ce0",
+      "icon_key": "04860a6f8abf33d0aae9c632b60c71b4753828502f54fe89e9127c6fc2268c2e"
+    },
+    {
+      "name": "np-fake-signin",
+      "filename": "np-fake-signin_v1.4.elf",
+      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/np-fake-signin_v1.4.elf",
+      "source": "https://git.etawen.dev/earthonion/np-fake-signin/releases",
+      "source_direct": "https://git.etawen.dev/earthonion/np-fake-signin/releases/download/v1.4/np-fake-signin-ps5.elf",
+      "asset_pattern": "ps5",
+      "description": "Fake PlayStation Network sign-in payload for offline play",
+      "last_update": "2026-10-02",
+      "version": "v1.4",
+      "category": "System & Jailbreak",
+      "checksum": "9ec8562b3e3f6508071e280037e225371d8a6c297e74b8ae4d240e357ee38eca",
+      "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed"
+    },
+    {
+      "name": "kstuff-lite-dr",
+      "filename": "kstuff-lite-dr_1.2-dr-test1.elf",
+      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/kstuff-lite-dr_1.2-dr-test1.elf",
+      "source": "https://github.com/drakmor/kstuff-lite/releases",
+      "source_direct": "https://github.com/drakmor/kstuff-lite/releases/download/1.2-dr-test1/kstuff.elf",
+      "description": "drakmor's fork of kstuff-lite",
+      "last_update": "2026-05-31",
+      "version": "1.2-dr-test1",
+      "category": "System & Jailbreak",
+      "checksum": "9c1b242eaed3704ef18be45d001a2c4ebf2d9222cfe3cbb0f0c3db33309abac9",
+      "icon_key": "e031e25066268cd1f4df8a61ead4aa89fef05831f3a9c9b2b60bcd81b3f03586"
+    },
+    {
+      "name": "kstuff-toggle",
+      "filename": "kstuff-toggle_0.6.elf",
+      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/kstuff-toggle_0.6.elf",
+      "source": "https://github.com/EchoStretch/kstuff-toggle/releases",
+      "source_direct": "https://github.com/EchoStretch/kstuff-toggle/releases/download/0.6/kstuff-toggle.zip",
+      "extract_file": "kstuff-toggle-3.elf",
+      "description": "Boost homebrew game performance on your PS5 by disabling Kstuff after launching the game.",
+      "last_update": "2026-05-07",
+      "version": "0.6",
+      "category": "System & Jailbreak",
+      "checksum": "0e87e92959791d9edf04c314802fcf18ccf37db74ae353d434a0062557f85093",
+      "icon_key": "2c11db3cbb549da4d652f4761e5bb4ed3cefc57a121f38c42a7e87b7ab9ad9f4"
+    },
+    {
+      "name": "kstuff",
+      "filename": "kstuff_v1.6.7.elf",
+      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/kstuff_v1.6.7.elf",
+      "source": "https://github.com/EchoStretch/kstuff/releases",
+      "source_direct": "https://github.com/EchoStretch/kstuff/releases/download/v1.6.7/kstuff.elf",
+      "description": "Dynamically patches the PS5 kernel to bypass security",
+      "last_update": "2026-01-04",
+      "version": "v1.6.7",
+      "category": "System & Jailbreak",
+      "checksum": "f1c1f4b2b6395644af04cbe9828aba58586acf7aacb9e01113cac92ce16e3569",
+      "icon_key": "2c11db3cbb549da4d652f4761e5bb4ed3cefc57a121f38c42a7e87b7ab9ad9f4"
+    }
+  ]
+}
