@@ -542,5 +542,9 @@
   "zftpd_v1.7.0.elf": {
     "download_count": 0,
     "deleted_at": "2026-10-31"
+  },
+  "raring-dpi_v0.4.0-rc1.elf": {
+    "download_count": 5,
+    "deleted_at": "2026-11-01"
   }
 }
