@@ -546,5 +546,9 @@
   "raring-dpi_v0.4.0-rc1.elf": {
     "download_count": 5,
     "deleted_at": "2026-11-01"
+  },
+  "raring-dpi_v0.4.0-rc2.elf": {
+    "download_count": 1,
+    "deleted_at": "2026-11-02"
   }
 }

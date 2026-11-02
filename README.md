@@ -17,7 +17,7 @@ https://git.richey.dev/miles/raring-payloads-mirror/raw/branch/main/payloads_v2.
 <!-- PAYLOADS_START -->
 | Payload | Version | Description | Last Updated | Source | Download |
 | --- | --- | --- | --- | --- | --- |
-| **raring-dpi** | `v0.4.0-rc2` | Standalone package installer with DPI/DPIv2 APIs and a WebUI on port 12800 (no etaHEN needed) | `2026-11-01` | [Source](https://git.richey.dev/miles/raring-dpi/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/raring-dpi_v0.4.0-rc2.elf) |
+| **raring-dpi** | `v0.4.0-rc3` | Standalone package installer with DPI/DPIv2 APIs and a WebUI on port 12800 (no etaHEN needed) | `2026-11-01` | [Source](https://git.richey.dev/miles/raring-dpi/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/raring-dpi_v0.4.0-rc3.elf) |
 | **kstuff-lite-dr-fpkg** | `v1.13-test8-fast` | drakmor's kstuff-lite build with fake PKG support (v1.13 test8, fast) | `2026-10-31` | Manual upload | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/kstuff-lite-dr-fpkg_v1.13-test8-fast.elf) |
 | **nexHEN** | `v1.00-RC5` | Homebrew enabler (HEN) payload for PS5 | `2026-10-31` | Manual upload | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/nexHEN_v1.00-RC5.elf) |
 | **slopkit** | `v0.1.2` | Installs the SlopKit media tile and seeds its managed offline cache. | `2026-10-10` | [Source](https://git.richey.dev/miles/slopkit/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/slopkit_v0.1.2.elf) |

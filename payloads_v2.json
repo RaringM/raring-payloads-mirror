@@ -4,15 +4,15 @@
   "payloads": [
     {
       "name": "raring-dpi",
-      "filename": "raring-dpi_v0.4.0-rc2.elf",
-      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/raring-dpi_v0.4.0-rc2.elf",
+      "filename": "raring-dpi_v0.4.0-rc3.elf",
+      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/raring-dpi_v0.4.0-rc3.elf",
       "source": "https://git.richey.dev/miles/raring-dpi/releases",
-      "source_direct": "https://git.richey.dev/miles/raring-dpi/releases/download/v0.4.0-rc2/raring-dpi.elf",
+      "source_direct": "https://git.richey.dev/miles/raring-dpi/releases/download/v0.4.0-rc3/raring-dpi.elf",
       "description": "Standalone package installer with DPI/DPIv2 APIs and a WebUI on port 12800 (no etaHEN needed)",
       "last_update": "2026-11-01",
-      "version": "v0.4.0-rc2",
+      "version": "v0.4.0-rc3",
       "category": "Utilities & Tools",
-      "checksum": "a1564509fd0fc431c578537cf5252ced4d5b1dd20bfe56e5942cb71319a361f8",
+      "checksum": "ee1c56d4a725f9a636a3f33faada8a5e8571c803710f4d0ab9616862a50289f0",
       "icon_key": "7070640a0f47edffc6b0e4757bb5bf0c0ced66d6512fa108bc6e8293acdd9af7",
       "prerelease": true
     },
