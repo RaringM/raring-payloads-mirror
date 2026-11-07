@@ -1,5 +1,20 @@
 [
   {
+    "name": "ps5-gtav-menu",
+    "filename": "ps5-gtav-menu_v0.3.0.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-gtav-menu_v0.3.0.elf",
+    "source": "https://github.com/RaringM/ps5-gtav-menu/releases",
+    "source_direct": "https://github.com/RaringM/ps5-gtav-menu/releases/download/v0.3.0/GTAVMenu-universal-standalone.zip",
+    "asset_pattern": "standalone\\.zip$",
+    "extract_file": "gtav-menu-daemon.elf",
+    "description": "GTA V mod menu daemon for PS5 (standalone build)",
+    "last_update": "2026-11-06",
+    "version": "v0.3.0",
+    "category": "Utilities & Tools",
+    "checksum": "b15da2ee12a9deb79562875965267ca485946ebe3d55b370a96a2f46a618acb4",
+    "icon_key": "04860a6f8abf33d0aae9c632b60c71b4753828502f54fe89e9127c6fc2268c2e"
+  },
+  {
     "name": "raring-dpi",
     "filename": "raring-dpi_v0.4.0-rc3.elf",
     "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/raring-dpi_v0.4.0-rc3.elf",
@@ -50,21 +65,6 @@
     "category": "Loaders",
     "checksum": "b9e9c0a904d465c4a928c622d5809361c1ba1213c52750d2c607f66c24444eb7",
     "icon_key": "7070640a0f47edffc6b0e4757bb5bf0c0ced66d6512fa108bc6e8293acdd9af7"
-  },
-  {
-    "name": "ps5-gtav-menu",
-    "filename": "ps5-gtav-menu_v0.2.0.elf",
-    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-gtav-menu_v0.2.0.elf",
-    "source": "https://github.com/RaringM/ps5-gtav-menu/releases",
-    "source_direct": "https://github.com/RaringM/ps5-gtav-menu/releases/download/v0.2.0/GTAVMenu-universal-standalone.zip",
-    "asset_pattern": "standalone\\.zip$",
-    "extract_file": "gtav-menu-daemon.elf",
-    "description": "GTA V mod menu daemon for PS5 (standalone build)",
-    "last_update": "2026-10-10",
-    "version": "v0.2.0",
-    "category": "Utilities & Tools",
-    "checksum": "1109b8164622b38376234d964742d96ff1e1bfabc0919d677dfae66b52904ce0",
-    "icon_key": "04860a6f8abf33d0aae9c632b60c71b4753828502f54fe89e9127c6fc2268c2e"
   },
   {
     "name": "np-fake-signin",
