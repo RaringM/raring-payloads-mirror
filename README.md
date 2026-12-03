@@ -17,7 +17,7 @@ https://git.richey.dev/miles/raring-payloads-mirror/raw/branch/main/payloads_v2.
 <!-- PAYLOADS_START -->
 | Payload | Version | Description | Last Updated | Source | Download |
 | --- | --- | --- | --- | --- | --- |
-| **kstuff-ng** | `v1.00` | No description provided. | `2026-11-30` | [Source](https://github.com/EchoStretch/kstuff-ng/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/kstuff-ng_v1.00.elf) |
+| **kstuff-ng** | `v1.02` | No description provided. | `2026-12-02` | [Source](https://github.com/EchoStretch/kstuff-ng/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/kstuff-ng_v1.02.elf) |
 | **ps5-gtav-menu** | `v0.3.0` | GTA V mod menu daemon for PS5 (standalone build) | `2026-11-06` | [Source](https://github.com/RaringM/ps5-gtav-menu/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-gtav-menu_v0.3.0.elf) |
 | **raring-dpi** | `v0.4.0-rc3` | Standalone package installer with DPI/DPIv2 APIs and a WebUI on port 12800 (no etaHEN needed) | `2026-11-01` | [Source](https://git.richey.dev/miles/raring-dpi/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/raring-dpi_v0.4.0-rc3.elf) |
 | **kstuff-lite-dr-fpkg** | `v1.13-test8-fast` | drakmor's kstuff-lite build with fake PKG support (v1.13 test8, fast) | `2026-10-31` | Manual upload | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/kstuff-lite-dr-fpkg_v1.13-test8-fast.elf) |
