@@ -3,19 +3,6 @@
   "icons_url": "icons.json",
   "payloads": [
     {
-      "name": "kstuff-ng",
-      "filename": "kstuff-ng_v1.04.elf",
-      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/kstuff-ng_v1.04.elf",
-      "source": "https://github.com/EchoStretch/kstuff-ng/releases",
-      "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.04/kstuff.elf",
-      "description": "",
-      "last_update": "2026-12-04",
-      "version": "v1.04",
-      "category": "System & Jailbreak",
-      "checksum": "e026e08c000faba8a9efc22e37380f689f4978133ed2bfaff7f2f7d863bb0d00",
-      "icon_key": "2c11db3cbb549da4d652f4761e5bb4ed3cefc57a121f38c42a7e87b7ab9ad9f4"
-    },
-    {
       "name": "ps5-gtav-menu",
       "filename": "ps5-gtav-menu_v0.3.0.elf",
       "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-gtav-menu_v0.3.0.elf",
@@ -43,30 +30,6 @@
       "checksum": "ee1c56d4a725f9a636a3f33faada8a5e8571c803710f4d0ab9616862a50289f0",
       "icon_key": "7070640a0f47edffc6b0e4757bb5bf0c0ced66d6512fa108bc6e8293acdd9af7",
       "prerelease": true
-    },
-    {
-      "name": "kstuff-lite-dr-fpkg",
-      "filename": "kstuff-lite-dr-fpkg_v1.13-test8-fast.elf",
-      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/kstuff-lite-dr-fpkg_v1.13-test8-fast.elf",
-      "description": "drakmor's kstuff-lite build with fake PKG support (v1.13 test8, fast)",
-      "last_update": "2026-10-31",
-      "version": "v1.13-test8-fast",
-      "category": "System & Jailbreak",
-      "checksum": "221fa41c43597677c1153d5224174be9062105c0c9a3379e96cb45d278aa52fc",
-      "icon_key": "e031e25066268cd1f4df8a61ead4aa89fef05831f3a9c9b2b60bcd81b3f03586",
-      "static": true,
-      "author": "drakmor"
-    },
-    {
-      "name": "nexHEN",
-      "filename": "nexHEN_v1.00-RC5.elf",
-      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/nexHEN_v1.00-RC5.elf",
-      "description": "Homebrew enabler (HEN) payload for PS5",
-      "last_update": "2026-10-31",
-      "version": "v1.00-RC5",
-      "category": "System & Jailbreak",
-      "checksum": "cc747de11a9c9006227a942bc0ef3bf621fb2941e47f310ea331bea384d94189",
-      "static": true
     },
     {
       "name": "slopkit",
