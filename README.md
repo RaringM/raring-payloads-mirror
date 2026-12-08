@@ -17,6 +17,7 @@ https://git.richey.dev/miles/raring-payloads-mirror/raw/branch/main/payloads_v2.
 <!-- PAYLOADS_START -->
 | Payload | Version | Description | Last Updated | Source | Download |
 | --- | --- | --- | --- | --- | --- |
+| **nexHEN** | `v1.00` | A homebrew enabler for PS4 and PS5 with various features built from the ground up thanks to open source projects. | `2026-12-08` | [Source](https://github.com/ItsJokerZz/nexHEN/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/nexHEN_v1.00.elf) |
 | **ps5-gtav-menu** | `v0.3.0` | GTA V mod menu daemon for PS5 (standalone build) | `2026-11-06` | [Source](https://github.com/RaringM/ps5-gtav-menu/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-gtav-menu_v0.3.0.elf) |
 | **raring-dpi** | `v0.4.0-rc3` | Standalone package installer with DPI/DPIv2 APIs and a WebUI on port 12800 (no etaHEN needed) | `2026-11-01` | [Source](https://git.richey.dev/miles/raring-dpi/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/raring-dpi_v0.4.0-rc3.elf) |
 | **slopkit** | `v0.1.2` | Installs the SlopKit media tile and seeds its managed offline cache. | `2026-10-10` | [Source](https://git.richey.dev/miles/slopkit/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/slopkit_v0.1.2.elf) |
@@ -50,3 +51,12 @@ python3 add_static_payload.py path/to/file.elf --name <name> --version <version>
 ```
 
 This copies the file to `static/<name>_<version>.elf`, removes the previous version's file and updates the catalog. Commit the result; the next workflow run uploads the new file and removes the old one from the release.
+
+## Removing payloads
+
+```
+python3 remove_payload.py                    # list payload names
+python3 remove_payload.py <name> [<name>...] [--dry-run]
+```
+
+This removes the entries from both catalogs, drops icons nothing uses any more, deletes a static payload's file from `static/` and regenerates the table above. Names are case-insensitive, and if any name is unknown nothing changes. Commit and push the result; the next workflow run records the final download counts in `download_stats.json` and deletes the files from the release.

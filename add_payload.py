@@ -7,7 +7,7 @@ import tempfile
 import shutil
 from catalog import load_catalog, save_catalog, assign_icon
 from update_payloads import (
-    BASE_URL, PAYLOADS_DIR, JSON_FILE, get_latest_release,
+    BASE_URL, PAYLOADS_DIR, JSON_FILE, get_latest_release, select_asset,
     get_repo_info, download_file, calculate_checksum, reorder_item, update_readme,
 )
 
@@ -38,6 +38,18 @@ def find_in_official_mirror(source_url):
     for entry in official:
         if repo_key(entry.get("source")) == key:
             return entry
+    return None
+
+
+def suggest_asset_pattern(selected, candidates):
+    """A regex matching only the selected asset, from its ending (e.g. 'PS5\\.elf$')."""
+    others = [a["name"] for a in candidates if a["name"] != selected]
+    parts = re.split(r"[-_. ]", selected)
+    for count in range(1, len(parts) + 1):
+        tail = selected[-len("-".join(parts[-count:])):]
+        pattern = re.escape(tail) + "$"
+        if not any(re.search(pattern, o, re.IGNORECASE) for o in others):
+            return pattern
     return None
 
 
@@ -147,7 +159,8 @@ def add_payload():
     if original_filename:
         selected_asset = next((a for a in assets if a["name"] == original_filename), None)
     if not selected_asset:
-        selected_asset = (next((a for a in candidates if a["name"].endswith((".elf", ".bin"))), None)
+        # Same ranking as the updater: prefers PS5 builds over PS4 ones.
+        selected_asset = (select_asset(candidates, repo)
                           or next((a for a in candidates if a["name"].endswith(".zip")), None))
     if not selected_asset:
         print("Error: Could not find a suitable .elf, .bin or .zip asset in the latest release.")
@@ -159,8 +172,10 @@ def add_payload():
     if len(candidates) > 1:
         print(f"  Release has multiple candidate assets: {', '.join(a['name'] for a in candidates)}")
         print(f"  Selected: {selected_asset['name']}")
-        asset_pattern = input("  Regex to always select this asset in future releases "
-                              "(e.g. 'standalone\\.zip$', Enter to skip): ").strip() or None
+        suggested = suggest_asset_pattern(selected_asset["name"], candidates)
+        hint = f"Enter for suggested: {suggested}, '-' to skip" if suggested else "Enter to skip"
+        answer = input(f"  Regex to always select this asset in future releases ({hint}): ").strip()
+        asset_pattern = None if answer == "-" else (answer or suggested)
         if asset_pattern and not re.search(asset_pattern, selected_asset["name"], re.IGNORECASE):
             print("Error: asset_pattern does not match the selected asset.")
             return

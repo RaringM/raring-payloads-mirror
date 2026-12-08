@@ -189,6 +189,49 @@ def publish_to_mirror():
         except Exception as e:
             print(f"  Error uploading {filename}: {e}")
 
+def score_asset(name, asset_pattern=None, has_extract=False, preferred_ext=".elf"):
+    """Rank a release asset as the payload to mirror; -1 or lower means unusable."""
+    name_lower = name.lower()
+
+    # asset_pattern filters first so it also applies to zip assets
+    # (e.g. picking the standalone zip out of several variants).
+    if asset_pattern and not re.search(asset_pattern, name, re.IGNORECASE):
+        return -1
+
+    # If we already have extract_file, we might be looking for a zip
+    if has_extract and name.endswith(".zip"):
+        return 20
+
+    if not (name.endswith(".elf") or name.endswith(".bin")):
+        if not name.endswith(preferred_ext):
+            return -1
+
+    score = 0
+    if name.endswith(preferred_ext):
+        score += 5
+    if "ps5" in name_lower:
+        score += 10
+    if "ps4" in name_lower:
+        score -= 10
+    if "install" in name_lower:
+        score -= 5
+    score -= len(name) / 100.0
+    return score
+
+
+def select_asset(assets, repo_name, asset_pattern=None, has_extract=False):
+    """Return the best-scoring usable asset, preferring PS5 builds, or None."""
+    preferred_ext = ".bin" if "etaHEN" in repo_name else ".elf"
+    selected_asset = None
+    best_score = -2
+    for asset in assets:
+        score = score_asset(asset["name"], asset_pattern, has_extract, preferred_ext)
+        if score > best_score:
+            best_score = score
+            selected_asset = asset
+    return selected_asset if best_score > -1 else None
+
+
 def download_file(url, filename):
     if not os.path.exists(PAYLOADS_DIR):
         os.makedirs(PAYLOADS_DIR)
@@ -416,47 +459,13 @@ def update_payloads():
         if not assets:
             continue
             
-        asset_pattern = item.get("asset_pattern")
-        has_extract = "extract_file" in item
-        preferred_ext = ".bin" if "etaHEN" in repo_name else ".elf"
-        
-        def score_asset(name):
-            name_lower = name.lower()
+        selected_asset = select_asset(
+            assets, repo_name,
+            asset_pattern=item.get("asset_pattern"),
+            has_extract="extract_file" in item,
+        )
 
-            # asset_pattern filters first so it also applies to zip assets
-            # (e.g. picking the standalone zip out of several variants).
-            if asset_pattern and not re.search(asset_pattern, name, re.IGNORECASE):
-                return -1
-
-            # If we already have extract_file, we might be looking for a zip
-            if has_extract and name.endswith(".zip"):
-                return 20
-
-            if not (name.endswith(".elf") or name.endswith(".bin")):
-                if not name.endswith(preferred_ext):
-                    return -1
-            
-            score = 0
-            if name.endswith(preferred_ext):
-                score += 5
-            if "ps5" in name_lower:
-                score += 10
-            if "ps4" in name_lower:
-                score -= 10
-            if "install" in name_lower:
-                score -= 5
-            score -= len(name) / 100.0 
-            return score
-
-        selected_asset = None
-        best_score = -2
-        for asset in assets:
-            score = score_asset(asset["name"])
-            if score > best_score:
-                best_score = score
-                selected_asset = asset
-        
-        if selected_asset and best_score > -1:
+        if selected_asset:
             gh_url = selected_asset["browser_download_url"]
             original_filename = selected_asset["name"]
             new_version = release["tag_name"]
