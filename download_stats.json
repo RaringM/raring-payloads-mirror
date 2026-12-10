@@ -578,5 +578,9 @@
   "nexHEN_v1.00-RC5.elf": {
     "download_count": 3,
     "deleted_at": "2026-12-08"
+  },
+  "nexHEN_v1.00.elf": {
+    "download_count": 2,
+    "deleted_at": "2026-12-10"
   }
 }
