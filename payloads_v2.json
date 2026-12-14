@@ -4,16 +4,16 @@
   "payloads": [
     {
       "name": "nexHEN",
-      "filename": "nexHEN_v1.05.elf",
-      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/nexHEN_v1.05.elf",
+      "filename": "nexHEN_v1.10.elf",
+      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/nexHEN_v1.10.elf",
       "source": "https://github.com/ItsJokerZz/nexHEN/releases",
-      "source_direct": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.05/nexHEN-PS5.elf",
+      "source_direct": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS5.elf",
       "asset_pattern": "PS5\\.elf$",
       "description": "A homebrew enabler for PS4 and PS5 with various features built from the ground up thanks to open source projects.",
-      "last_update": "2026-12-09",
-      "version": "v1.05",
+      "last_update": "2026-12-13",
+      "version": "v1.10",
       "category": "System & Jailbreak",
-      "checksum": "21a0f947e3e0c34f5ea2bd1ca41790ee1adf0134cb81583d87939dfd1345120b",
+      "checksum": "7ca88ac3bb30e45476188df820c33b652bb245baf06f8c910ea5a714c26e131b",
       "icon_key": "55510c7433cb8df2655de1b01b11ccf3296521079a2aa0d13262d4467db00247"
     },
     {
