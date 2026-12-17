@@ -14,6 +14,20 @@
     "icon_key": "55510c7433cb8df2655de1b01b11ccf3296521079a2aa0d13262d4467db00247"
   },
   {
+    "name": "garlic-worker",
+    "filename": "garlic-worker_v1.7.9.elf",
+    "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/garlic-worker_v1.7.9.elf",
+    "source": "https://github.com/earthonion/garlic-worker/releases",
+    "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.9/garlic-worker-ps5.elf",
+    "asset_pattern": "ps5\\.elf$",
+    "description": "GarlicSaves worker",
+    "last_update": "2026-12-09",
+    "version": "v1.7.9",
+    "category": "Utilities & Tools",
+    "checksum": "d538deae83e8c56e388446a90273e460b0125042cdab46d2e778a97ffae9ed83",
+    "icon_key": "6da621fc2809b5aaa2e57aa7529c2e9f5319c56e9e5ad8c89c7b574921726e7f"
+  },
+  {
     "name": "ps5-gtav-menu",
     "filename": "ps5-gtav-menu_v0.3.0.elf",
     "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-gtav-menu_v0.3.0.elf",
