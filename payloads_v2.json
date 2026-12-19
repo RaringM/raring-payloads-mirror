@@ -3,6 +3,20 @@
   "icons_url": "icons.json",
   "payloads": [
     {
+      "name": "garlic-worker",
+      "filename": "garlic-worker_v1.7.10.elf",
+      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/garlic-worker_v1.7.10.elf",
+      "source": "https://github.com/earthonion/garlic-worker/releases",
+      "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.10/garlic-worker-ps5.elf",
+      "asset_pattern": "ps5\\.elf$",
+      "description": "GarlicSaves worker",
+      "last_update": "2026-12-18",
+      "version": "v1.7.10",
+      "category": "Utilities & Tools",
+      "checksum": "53fcd1aa5ae7bb259ef6966fed5a33a9ededed0545471451c772d61ecb387b19",
+      "icon_key": "6da621fc2809b5aaa2e57aa7529c2e9f5319c56e9e5ad8c89c7b574921726e7f"
+    },
+    {
       "name": "nexHEN",
       "filename": "nexHEN_v1.10.elf",
       "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/nexHEN_v1.10.elf",
@@ -15,20 +29,6 @@
       "category": "System & Jailbreak",
       "checksum": "7ca88ac3bb30e45476188df820c33b652bb245baf06f8c910ea5a714c26e131b",
       "icon_key": "55510c7433cb8df2655de1b01b11ccf3296521079a2aa0d13262d4467db00247"
-    },
-    {
-      "name": "garlic-worker",
-      "filename": "garlic-worker_v1.7.9.elf",
-      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/garlic-worker_v1.7.9.elf",
-      "source": "https://github.com/earthonion/garlic-worker/releases",
-      "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.9/garlic-worker-ps5.elf",
-      "asset_pattern": "ps5\\.elf$",
-      "description": "GarlicSaves worker",
-      "last_update": "2026-12-09",
-      "version": "v1.7.9",
-      "category": "Utilities & Tools",
-      "checksum": "d538deae83e8c56e388446a90273e460b0125042cdab46d2e778a97ffae9ed83",
-      "icon_key": "6da621fc2809b5aaa2e57aa7529c2e9f5319c56e9e5ad8c89c7b574921726e7f"
     },
     {
       "name": "ps5-gtav-menu",
