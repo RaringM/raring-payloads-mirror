@@ -5,7 +5,7 @@
     {
       "name": "garlic-worker",
       "filename": "garlic-worker_v1.7.15.elf",
-      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/garlic-worker_v1.7.15.elf",
+      "url": "https://github.com/RaringM/raring-payloads-mirror/releases/download/payloads-mirror/garlic-worker_v1.7.15.elf",
       "source": "https://github.com/earthonion/garlic-worker/releases",
       "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.15/garlic-worker-ps5.elf",
       "asset_pattern": "ps5\\.elf$",
@@ -19,7 +19,7 @@
     {
       "name": "nexHEN",
       "filename": "nexHEN_v1.50.elf",
-      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/nexHEN_v1.50.elf",
+      "url": "https://github.com/RaringM/raring-payloads-mirror/releases/download/payloads-mirror/nexHEN_v1.50.elf",
       "source": "https://github.com/ItsJokerZz/nexHEN/releases",
       "source_direct": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.50/nexHEN-PS5.elf",
       "asset_pattern": "PS5\\.elf$",
@@ -33,7 +33,7 @@
     {
       "name": "ps5-gtav-menu",
       "filename": "ps5-gtav-menu_v0.3.0.elf",
-      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-gtav-menu_v0.3.0.elf",
+      "url": "https://github.com/RaringM/raring-payloads-mirror/releases/download/payloads-mirror/ps5-gtav-menu_v0.3.0.elf",
       "source": "https://github.com/RaringM/ps5-gtav-menu/releases",
       "source_direct": "https://github.com/RaringM/ps5-gtav-menu/releases/download/v0.3.0/GTAVMenu-universal-standalone.zip",
       "asset_pattern": "standalone\\.zip$",
@@ -48,7 +48,7 @@
     {
       "name": "raring-dpi",
       "filename": "raring-dpi_v0.4.0-rc3.elf",
-      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/raring-dpi_v0.4.0-rc3.elf",
+      "url": "https://github.com/RaringM/raring-payloads-mirror/releases/download/payloads-mirror/raring-dpi_v0.4.0-rc3.elf",
       "source": "https://git.richey.dev/miles/raring-dpi/releases",
       "source_direct": "https://git.richey.dev/miles/raring-dpi/releases/download/v0.4.0-rc3/raring-dpi.elf",
       "description": "Standalone package installer with DPI/DPIv2 APIs and a WebUI on port 12800 (no etaHEN needed)",
@@ -62,7 +62,7 @@
     {
       "name": "slopkit",
       "filename": "slopkit_v0.1.2.elf",
-      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/slopkit_v0.1.2.elf",
+      "url": "https://github.com/RaringM/raring-payloads-mirror/releases/download/payloads-mirror/slopkit_v0.1.2.elf",
       "source": "https://git.richey.dev/miles/slopkit/releases",
       "source_direct": "https://git.richey.dev/miles/slopkit/releases/download/v0.1.2/slopkit-browser-tile.elf",
       "asset_pattern": "browser-tile",
@@ -76,7 +76,7 @@
     {
       "name": "np-fake-signin",
       "filename": "np-fake-signin_v1.4.elf",
-      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/np-fake-signin_v1.4.elf",
+      "url": "https://github.com/RaringM/raring-payloads-mirror/releases/download/payloads-mirror/np-fake-signin_v1.4.elf",
       "source": "https://git.etawen.dev/earthonion/np-fake-signin/releases",
       "source_direct": "https://git.etawen.dev/earthonion/np-fake-signin/releases/download/v1.4/np-fake-signin-ps5.elf",
       "asset_pattern": "ps5",
