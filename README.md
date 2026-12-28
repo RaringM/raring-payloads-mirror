@@ -17,7 +17,7 @@ https://git.richey.dev/miles/raring-payloads-mirror/raw/branch/main/payloads_v2.
 <!-- PAYLOADS_START -->
 | Payload | Version | Description | Last Updated | Source | Download |
 | --- | --- | --- | --- | --- | --- |
-| **garlic-worker** | `v1.7.13` | GarlicSaves worker | `2026-12-25` | [Source](https://github.com/earthonion/garlic-worker/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/garlic-worker_v1.7.13.elf) |
+| **garlic-worker** | `v1.7.15` | GarlicSaves worker | `2026-12-27` | [Source](https://github.com/earthonion/garlic-worker/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/garlic-worker_v1.7.15.elf) |
 | **nexHEN** | `v1.50` | A homebrew enabler for PS4 and PS5 with various features built from the ground up thanks to open source projects. | `2026-12-25` | [Source](https://github.com/ItsJokerZz/nexHEN/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/nexHEN_v1.50.elf) |
 | **ps5-gtav-menu** | `v0.3.0` | GTA V mod menu daemon for PS5 (standalone build) | `2026-11-06` | [Source](https://github.com/RaringM/ps5-gtav-menu/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/ps5-gtav-menu_v0.3.0.elf) |
 | **raring-dpi** | `v0.4.0-rc3` | Standalone package installer with DPI/DPIv2 APIs and a WebUI on port 12800 (no etaHEN needed) | `2026-11-01` | [Source](https://git.richey.dev/miles/raring-dpi/releases) | [Download](https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/raring-dpi_v0.4.0-rc3.elf) |

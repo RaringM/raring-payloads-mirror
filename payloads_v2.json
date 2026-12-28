@@ -4,16 +4,16 @@
   "payloads": [
     {
       "name": "garlic-worker",
-      "filename": "garlic-worker_v1.7.13.elf",
-      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/garlic-worker_v1.7.13.elf",
+      "filename": "garlic-worker_v1.7.15.elf",
+      "url": "https://git.richey.dev/miles/raring-payloads-mirror/releases/download/payloads-mirror/garlic-worker_v1.7.15.elf",
       "source": "https://github.com/earthonion/garlic-worker/releases",
-      "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.13/garlic-worker-ps5.elf",
+      "source_direct": "https://github.com/earthonion/garlic-worker/releases/download/v1.7.15/garlic-worker-ps5.elf",
       "asset_pattern": "ps5\\.elf$",
       "description": "GarlicSaves worker",
-      "last_update": "2026-12-25",
-      "version": "v1.7.13",
+      "last_update": "2026-12-27",
+      "version": "v1.7.15",
       "category": "Utilities & Tools",
-      "checksum": "c3f4c3f4a29ddfa9dbb93cd6e925becfa2ee9d69ab606f790e673e7424c928a1",
+      "checksum": "a59ec19b23f0812ff7b4b444e3206c2f1f9686ac8fb2766138f49cae4f32887a",
       "icon_key": "6da621fc2809b5aaa2e57aa7529c2e9f5319c56e9e5ad8c89c7b574921726e7f"
     },
     {
