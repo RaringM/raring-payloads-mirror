@@ -18,13 +18,17 @@ PAYLOADS_DIR = "payloads"
 STATIC_DIR = "static"
 STATS_FILE = "download_stats.json"
 
-# Forgejo mirror configuration. The runner's server URL may be an internal or
+# Mirror configuration. The runner's server URL may be an internal or
 # legacy hostname, so keep the canonical public URL separate from API access.
 SERVER_URL = os.environ.get("GITHUB_SERVER_URL", "https://git.richey.dev").rstrip("/")
-API_URL = os.environ.get("GITHUB_API_URL", f"{SERVER_URL}/api/v1").rstrip("/")
-PUBLIC_SERVER_URL = os.environ.get("MIRROR_PUBLIC_URL", "https://git.richey.dev").rstrip("/")
+IS_GITHUB = SERVER_URL == "https://github.com"
+DEFAULT_API = "https://api.github.com" if IS_GITHUB else f"{SERVER_URL}/api/v1"
+API_URL = os.environ.get("GITHUB_API_URL", DEFAULT_API).rstrip("/")
+PUBLIC_SERVER_URL = os.environ.get("MIRROR_PUBLIC_URL", SERVER_URL).rstrip("/")
 OWNER, REPO = os.environ.get("GITHUB_REPOSITORY", "miles/raring-payloads-mirror").split("/", 1)
-TOKEN = os.environ.get("FORGEJO_TOKEN") or os.environ.get("GITHUB_TOKEN")
+TOKEN = os.environ.get("GITHUB_TOKEN")
+if not IS_GITHUB:
+    TOKEN = os.environ.get("FORGEJO_TOKEN") or TOKEN
 MIRROR_TAG = "payloads-mirror"
 BASE_URL = f"{PUBLIC_SERVER_URL}/{OWNER}/{REPO}/releases/download/{MIRROR_TAG}"
 USER_AGENT = "ps5-payloads-mirror-bot"
@@ -86,7 +90,7 @@ def get_latest_release(domain, owner, repo, include_prerelease=False):
         print(f"Error fetching {domain}/{owner}/{repo}: {e}")
         return None
 
-def _forgejo_headers(extra=None):
+def _release_headers(extra=None):
     headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
     if TOKEN:
         headers["Authorization"] = f"token {TOKEN}"
@@ -94,31 +98,31 @@ def _forgejo_headers(extra=None):
         headers.update(extra)
     return headers
 
-def _forgejo_send(method, url, data=None, headers=None):
+def _release_send(method, url, data=None, headers=None):
     req = urllib.request.Request(url, data=data, method=method,
-                                 headers=headers or _forgejo_headers())
+                                 headers=headers or _release_headers())
     with urllib.request.urlopen(req) as response:
         return response.status, response.read()
 
-def forgejo_get_json(path):
+def release_get_json(path):
     url = f"{API_URL}/{path.lstrip('/')}"
     try:
-        _, body = _forgejo_send("GET", url, headers=_forgejo_headers())
+        _, body = _release_send("GET", url, headers=_release_headers())
         return json.loads(body) if body else None
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return None
         raise
 
-def forgejo_create_release(tag, name, body):
+def create_release(tag, name, body):
     # Emulate `gh release create ... || true`: reuse the release if it exists.
-    existing = forgejo_get_json(f"repos/{OWNER}/{REPO}/releases/tags/{tag}")
+    existing = release_get_json(f"repos/{OWNER}/{REPO}/releases/tags/{tag}")
     if existing:
         return existing
     payload = json.dumps({"tag_name": tag, "name": name, "body": body}).encode()
-    _, resp = _forgejo_send(
+    _, resp = _release_send(
         "POST", f"{API_URL}/repos/{OWNER}/{REPO}/releases",
-        data=payload, headers=_forgejo_headers({"Content-Type": "application/json"}))
+        data=payload, headers=_release_headers({"Content-Type": "application/json"}))
     return json.loads(resp)
 
 def _multipart_body(field, filename, filebytes):
@@ -135,20 +139,26 @@ def _multipart_body(field, filename, filebytes):
     ])
     return f"multipart/form-data; boundary={boundary}", body
 
-def forgejo_upload_asset(release_id, filepath):
+def upload_asset(release_id, filepath):
     filename = os.path.basename(filepath)
     with open(filepath, "rb") as f:
         filebytes = f.read()
-    content_type, body = _multipart_body("attachment", filename, filebytes)
     query = urllib.parse.urlencode({"name": filename})
-    url = f"{API_URL}/repos/{OWNER}/{REPO}/releases/{release_id}/assets?{query}"
-    _, resp = _forgejo_send("POST", url, data=body,
-                            headers=_forgejo_headers({"Content-Type": content_type}))
+    if IS_GITHUB:
+        content_type, body = "application/octet-stream", filebytes
+        base = "https://uploads.github.com"
+    else:
+        content_type, body = _multipart_body("attachment", filename, filebytes)
+        base = API_URL
+    url = f"{base}/repos/{OWNER}/{REPO}/releases/{release_id}/assets?{query}"
+    _, resp = _release_send("POST", url, data=body,
+                            headers=_release_headers({"Content-Type": content_type}))
     return json.loads(resp)
 
-def forgejo_delete_asset(release_id, asset_id):
-    url = f"{API_URL}/repos/{OWNER}/{REPO}/releases/{release_id}/assets/{asset_id}"
-    status, _ = _forgejo_send("DELETE", url, headers=_forgejo_headers())
+def delete_asset(release_id, asset_id):
+    prefix = "" if IS_GITHUB else f"{release_id}/"
+    url = f"{API_URL}/repos/{OWNER}/{REPO}/releases/{prefix}assets/{asset_id}"
+    status, _ = _release_send("DELETE", url, headers=_release_headers())
     return status == 204
 
 def publish_to_mirror():
@@ -168,7 +178,7 @@ def publish_to_mirror():
         print("  No payloads to upload.")
         return
 
-    release = forgejo_create_release(
+    release = create_release(
         MIRROR_TAG, "Payloads Mirror", "Automated mirror of payloads.")
     if not release:
         print("  Error: could not create or fetch the mirror release.")
@@ -178,16 +188,12 @@ def publish_to_mirror():
 
     for filepath in files:
         filename = os.path.basename(filepath)
-        try:
-            if filename in existing:
-                # Forgejo does not clobber same-named assets; delete then re-upload.
-                print(f"  Replacing existing asset: {filename}...")
-                forgejo_delete_asset(release_id, existing[filename])
-            else:
-                print(f"  Uploading new asset: {filename}...")
-            forgejo_upload_asset(release_id, filepath)
-        except Exception as e:
-            print(f"  Error uploading {filename}: {e}")
+        if filename in existing:
+            print(f"  Replacing existing asset: {filename}...")
+            delete_asset(release_id, existing[filename])
+        else:
+            print(f"  Uploading new asset: {filename}...")
+        upload_asset(release_id, filepath)
 
 def score_asset(name, asset_pattern=None, has_extract=False, preferred_ext=".elf"):
     """Rank a release asset as the payload to mirror; -1 or lower means unusable."""
@@ -331,6 +337,10 @@ If you have suggestions for a new payload to be added or if there's an important
         if start_marker in content and end_marker in content:
             pattern = re.compile(f"{start_marker}.*?{end_marker}", re.DOTALL)
             new_content = pattern.sub(f"{start_marker}\\n{table_content}\\n{end_marker}", content)
+            if IS_GITHUB:
+                new_content = new_content.replace(
+                    "https://git.richey.dev/miles/raring-payloads-mirror/issues/new",
+                    f"{PUBLIC_SERVER_URL}/{OWNER}/{REPO}/issues/new")
             with open(readme_path, "w") as f:
                 f.write(new_content)
         else:
@@ -340,13 +350,8 @@ If you have suggestions for a new payload to be added or if there's an important
 
 
 def get_mirror_assets():
-    try:
-        release_info = forgejo_get_json(f"repos/{OWNER}/{REPO}/releases/tags/{MIRROR_TAG}")
-        if release_info:
-            return {asset["name"] for asset in release_info.get("assets", [])}
-    except Exception as e:
-        print(f"Error fetching mirror assets: {e}")
-    return set()
+    release = release_get_json(f"repos/{OWNER}/{REPO}/releases/tags/{MIRROR_TAG}")
+    return {asset["name"] for asset in (release or {}).get("assets", [])}
 
 def cleanup_and_record_stats():
     print("\nChecking for stale release assets to record stats and clean up...")
@@ -358,7 +363,7 @@ def cleanup_and_record_stats():
         payloads = load_catalog()
         expected_files = {p["filename"] for p in payloads if "filename" in p}
 
-        release_info = forgejo_get_json(f"repos/{OWNER}/{REPO}/releases/tags/{MIRROR_TAG}")
+        release_info = release_get_json(f"repos/{OWNER}/{REPO}/releases/tags/{MIRROR_TAG}")
         if not release_info:
             print("  Mirror release not found; nothing to clean up.")
             return
@@ -391,7 +396,7 @@ def cleanup_and_record_stats():
                 stats_updated = True
                 
                 print(f"  Removing stale asset: {asset_name} (ID: {asset_id})...")
-                forgejo_delete_asset(release_id, asset_id)
+                delete_asset(release_id, asset_id)
                 print(f"  Successfully removed {asset_name}.")
                 deleted_count += 1
                 
@@ -405,7 +410,7 @@ def cleanup_and_record_stats():
             print(f"  Removed {deleted_count} stale assets and recorded their stats.")
                 
     except Exception as e:
-        print(f"Error cleaning up release assets: {e}")
+        raise RuntimeError("Error cleaning up release assets") from e
 
 
 def publish_static_payload(item, mirror_assets):

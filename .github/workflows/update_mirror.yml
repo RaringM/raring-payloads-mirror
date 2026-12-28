@@ -1,32 +1,44 @@
-name: Sync tested Forgejo main
+name: Automated Payloads Mirror
+
 on:
   schedule:
-    - cron: '17 * * * *'
-  workflow_dispatch:
+    - cron: '0 0 * * *' # Daily at midnight UTC
+  workflow_dispatch: # Manual trigger
   push:
+    # Publish new/changed payloads as soon as they are committed, so the
+    # catalog never points at release assets that haven't been uploaded yet.
+    # (The bot's own commits use the automatic token and don't retrigger.)
     branches: [main]
+    paths:
+      - 'payloads.json'
+      - 'static/**'
+      - '*.py'
+      - 'tests/**'
+      - 'ci/**'
+      - 'icons.json'
+      - 'payloads_v2.json'
+      - '.github/workflows/update_mirror.yml'
 
 permissions:
   contents: write
 
-concurrency: sync-main
+concurrency: publish-main
 
 jobs:
-  sync:
+  update-mirror:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Fast-forward from Forgejo, check and publish
-        run: |
-          git fetch --no-tags https://git.richey.dev/miles/raring-payloads-mirror.git refs/heads/main
-          git merge-base --is-ancestor HEAD FETCH_HEAD
-          git merge --ff-only FETCH_HEAD
-          python3 -m unittest discover -s tests
-          python3 ci/check_catalog.py
-          git push origin HEAD:refs/heads/main
+
+      - name: Test, publish and verify mirror
+        env:
+          GH_UPSTREAM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash ci/publish.sh

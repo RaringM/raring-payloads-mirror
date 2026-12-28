@@ -21,6 +21,7 @@ on:
 
 jobs:
   update-mirror:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -31,31 +32,8 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Test before publishing
-        run: python3 -m unittest discover -s tests
-
-      - name: Run Payloads Update Script
+      - name: Test, publish and verify mirror
         env:
-          # Public URLs in payloads.json must use the canonical external host,
-          # independently of the runner-provided GITHUB_SERVER_URL.
           MIRROR_PUBLIC_URL: https://git.richey.dev
-          # Forgejo auto-provides this token with write access to this repo
-          # (releases + push). The script does the release create/upload/cleanup
-          # itself via the Forgejo API. If release writes 403, create a
-          # personal access token (scope write:repository) and expose it as a
-          # FORGEJO_TOKEN secret instead.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python update_payloads.py
-
-      - name: Check published catalog
-        run: python3 ci/check_catalog.py
-
-      - name: Commit and Push payloads.json
-        run: |
-          git config user.name "forgejo-actions[bot]"
-          git config user.email "forgejo-actions[bot]@noreply.git.richey.dev"
-          git add payloads.json payloads_v2.json icons.json README.md download_stats.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Auto-update payloads.json metadata"
-          git push
+        run: bash ci/publish.sh

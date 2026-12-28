@@ -12,7 +12,7 @@ In [PS5 Payload Manager](https://github.com/itsPLK/ps5-payload-manager), go to *
 https://git.richey.dev/miles/raring-payloads-mirror/raw/branch/main/payloads_v2.json
 ```
 
-Alternatively, use the hourly GitHub copy of the catalog. Choose one source to avoid duplicate entries.
+Alternatively, use the independent GitHub mirror. Choose one source to avoid duplicate entries.
 
 ```
 https://raw.githubusercontent.com/RaringM/raring-payloads-mirror/main/payloads_v2.json
@@ -68,15 +68,12 @@ python3 remove_payload.py <name> [<name>...] [--dry-run]
 
 This removes the entries from both catalogs, drops icons nothing uses any more, deletes a static payload's file from `static/` and regenerates the table above. Names are case-insensitive, and if any name is unknown nothing changes. Commit and push the result; the next workflow run records the final download counts in `download_stats.json` and deletes the files from the release.
 
-## Publishing and synchronization
+## Publishing
 
-Make changes on Forgejo first. Its daily and push workflows update the release
-and catalogs. [GitHub](https://github.com/RaringM/raring-payloads-mirror) checks
-Forgejo hourly at 17 minutes past the hour and on manual dispatch. Both hosts
-run the unit tests and check the catalogs, icons and public release links.
-GitHub only fast-forwards main. Downloads on both hosts use the Forgejo release.
+GitHub and Forgejo each check upstream projects daily, on manual dispatch and
+when mirror inputs change on main. Each publishes its own release, catalogs,
+icons and download statistics. Choose the catalog on the host you want to use.
 
-When changing GitHub workflow files, push the same tested Forgejo main commit
-to GitHub with a workflow-authorized account. The automatic GitHub token cannot
-publish workflow changes. If the branches diverge, reconcile them on Forgejo
-before retrying the sync.
+The two main branches have different generated files. Apply shared code changes
+to both branches (for example, cherry-pick the code commit). Keep each host's
+generated URLs and statistics local to that branch.
