@@ -61,3 +61,16 @@ python3 remove_payload.py <name> [<name>...] [--dry-run]
 ```
 
 This removes the entries from both catalogs, drops icons nothing uses any more, deletes a static payload's file from `static/` and regenerates the table above. Names are case-insensitive, and if any name is unknown nothing changes. Commit and push the result; the next workflow run records the final download counts in `download_stats.json` and deletes the files from the release.
+
+## Publishing and synchronization
+
+Make changes on Forgejo first. Its daily and push workflows update the release
+and catalogs. [GitHub](https://github.com/RaringM/raring-payloads-mirror) checks
+Forgejo hourly at 17 minutes past the hour and on manual dispatch. Both hosts
+run the unit tests and check the catalogs, icons and public release links.
+GitHub only fast-forwards main. Downloads on both hosts use the Forgejo release.
+
+When changing GitHub workflow files, push the same tested Forgejo main commit
+to GitHub with a workflow-authorized account. The automatic GitHub token cannot
+publish workflow changes. If the branches diverge, reconcile them on Forgejo
+before retrying the sync.

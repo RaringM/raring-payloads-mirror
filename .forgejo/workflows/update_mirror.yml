@@ -13,6 +13,10 @@ on:
       - 'payloads.json'
       - 'static/**'
       - '*.py'
+      - 'tests/**'
+      - 'ci/**'
+      - 'icons.json'
+      - 'payloads_v2.json'
       - '.forgejo/workflows/update_mirror.yml'
 
 jobs:
@@ -27,7 +31,7 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Test separate icon catalogs
+      - name: Test before publishing
         run: python3 -m unittest discover -s tests
 
       - name: Run Payloads Update Script
@@ -44,10 +48,14 @@ jobs:
         run: |
           python update_payloads.py
 
+      - name: Check published catalog
+        run: python3 ci/check_catalog.py
+
       - name: Commit and Push payloads.json
         run: |
           git config user.name "forgejo-actions[bot]"
           git config user.email "forgejo-actions[bot]@noreply.git.richey.dev"
           git add payloads.json payloads_v2.json icons.json README.md download_stats.json
-          git commit -m "Auto-update payloads.json metadata" || echo "No changes to commit"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Auto-update payloads.json metadata"
           git push
