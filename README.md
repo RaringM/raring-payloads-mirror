@@ -12,6 +12,12 @@ In [PS5 Payload Manager](https://github.com/itsPLK/ps5-payload-manager), go to *
 https://git.richey.dev/miles/raring-payloads-mirror/raw/branch/main/payloads_v2.json
 ```
 
+Alternatively, use the hourly GitHub copy of the catalog. Choose one source to avoid duplicate entries.
+
+```
+https://raw.githubusercontent.com/RaringM/raring-payloads-mirror/main/payloads_v2.json
+```
+
 ## Available Payloads
 
 <!-- PAYLOADS_START -->
