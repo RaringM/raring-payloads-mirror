@@ -46,34 +46,6 @@
       "icon_key": "04860a6f8abf33d0aae9c632b60c71b4753828502f54fe89e9127c6fc2268c2e"
     },
     {
-      "name": "raring-dpi",
-      "filename": "raring-dpi_v0.4.0-rc3.elf",
-      "url": "https://github.com/RaringM/raring-payloads-mirror/releases/download/payloads-mirror/raring-dpi_v0.4.0-rc3.elf",
-      "source": "https://git.richey.dev/miles/raring-dpi/releases",
-      "source_direct": "https://git.richey.dev/miles/raring-dpi/releases/download/v0.4.0-rc3/raring-dpi.elf",
-      "description": "Standalone package installer with DPI/DPIv2 APIs and a WebUI on port 12800 (no etaHEN needed)",
-      "last_update": "2026-11-01",
-      "version": "v0.4.0-rc3",
-      "category": "Utilities & Tools",
-      "checksum": "ee1c56d4a725f9a636a3f33faada8a5e8571c803710f4d0ab9616862a50289f0",
-      "icon_key": "7070640a0f47edffc6b0e4757bb5bf0c0ced66d6512fa108bc6e8293acdd9af7",
-      "prerelease": true
-    },
-    {
-      "name": "slopkit",
-      "filename": "slopkit_v0.1.2.elf",
-      "url": "https://github.com/RaringM/raring-payloads-mirror/releases/download/payloads-mirror/slopkit_v0.1.2.elf",
-      "source": "https://git.richey.dev/miles/slopkit/releases",
-      "source_direct": "https://git.richey.dev/miles/slopkit/releases/download/v0.1.2/slopkit-browser-tile.elf",
-      "asset_pattern": "browser-tile",
-      "description": "Installs the SlopKit media tile and seeds its managed offline cache.",
-      "last_update": "2026-10-10",
-      "version": "v0.1.2",
-      "category": "Loaders",
-      "checksum": "b9e9c0a904d465c4a928c622d5809361c1ba1213c52750d2c607f66c24444eb7",
-      "icon_key": "7070640a0f47edffc6b0e4757bb5bf0c0ced66d6512fa108bc6e8293acdd9af7"
-    },
-    {
       "name": "np-fake-signin",
       "filename": "np-fake-signin_v1.4.elf",
       "url": "https://github.com/RaringM/raring-payloads-mirror/releases/download/payloads-mirror/np-fake-signin_v1.4.elf",
