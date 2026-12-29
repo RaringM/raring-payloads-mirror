@@ -1,5 +1,18 @@
 [
   {
+    "name": "ps5-gtavi-menu",
+    "filename": "ps5-gtavi-menu_v0.1.0.elf",
+    "url": "https://github.com/RaringM/raring-payloads-mirror/releases/download/payloads-mirror/ps5-gtavi-menu_v0.1.0.elf",
+    "source": "https://github.com/RaringM/ps5-gtavi-menu/releases",
+    "source_direct": "https://github.com/RaringM/ps5-gtavi-menu/releases/download/v0.1.0/gtavi-menu.elf",
+    "description": "GTA VI mod menu daemon for PS5",
+    "last_update": "2026-12-29",
+    "version": "v0.1.0",
+    "category": "Utilities & Tools",
+    "checksum": "a6b92fc59f258a29b13b4b574f5149c8cff2ef094034b4a41388f46298528303",
+    "icon_key": "04860a6f8abf33d0aae9c632b60c71b4753828502f54fe89e9127c6fc2268c2e"
+  },
+  {
     "name": "garlic-worker",
     "filename": "garlic-worker_v1.7.15.elf",
     "url": "https://github.com/RaringM/raring-payloads-mirror/releases/download/payloads-mirror/garlic-worker_v1.7.15.elf",
