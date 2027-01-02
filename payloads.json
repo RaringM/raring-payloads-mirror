@@ -1,5 +1,19 @@
 [
   {
+    "name": "nexHEN",
+    "filename": "nexHEN_v2.00.elf",
+    "url": "https://github.com/RaringM/raring-payloads-mirror/releases/download/payloads-mirror/nexHEN_v2.00.elf",
+    "source": "https://github.com/ItsJokerZz/nexHEN/releases",
+    "source_direct": "https://github.com/ItsJokerZz/nexHEN/releases/download/v2.00/nexHEN-PS5.elf",
+    "asset_pattern": "PS5\\.elf$",
+    "description": "A homebrew enabler for PS4 and PS5 with various features built from the ground up thanks to open source projects.",
+    "last_update": "2027-01-02",
+    "version": "v2.00",
+    "category": "System & Jailbreak",
+    "checksum": "68c074a08ac87c850c8e875e790798c7efc0d2e5a5e39e26e298f558e4e0aa8e",
+    "icon_key": "55510c7433cb8df2655de1b01b11ccf3296521079a2aa0d13262d4467db00247"
+  },
+  {
     "name": "raring-dpi",
     "filename": "raring-dpi_v0.4.0.elf",
     "url": "https://github.com/RaringM/raring-payloads-mirror/releases/download/payloads-mirror/raring-dpi_v0.4.0.elf",
@@ -39,20 +53,6 @@
     "category": "Utilities & Tools",
     "checksum": "a59ec19b23f0812ff7b4b444e3206c2f1f9686ac8fb2766138f49cae4f32887a",
     "icon_key": "6da621fc2809b5aaa2e57aa7529c2e9f5319c56e9e5ad8c89c7b574921726e7f"
-  },
-  {
-    "name": "nexHEN",
-    "filename": "nexHEN_v1.50.elf",
-    "url": "https://github.com/RaringM/raring-payloads-mirror/releases/download/payloads-mirror/nexHEN_v1.50.elf",
-    "source": "https://github.com/ItsJokerZz/nexHEN/releases",
-    "source_direct": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.50/nexHEN-PS5.elf",
-    "asset_pattern": "PS5\\.elf$",
-    "description": "A homebrew enabler for PS4 and PS5 with various features built from the ground up thanks to open source projects.",
-    "last_update": "2026-12-25",
-    "version": "v1.50",
-    "category": "System & Jailbreak",
-    "checksum": "90696a2dbda2ba57f0bdc970d88da053cec2b0da5e3f30972ebf9c6ad87caf04",
-    "icon_key": "55510c7433cb8df2655de1b01b11ccf3296521079a2aa0d13262d4467db00247"
   },
   {
     "name": "ps5-gtav-menu",

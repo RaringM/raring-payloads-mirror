@@ -618,5 +618,9 @@
   "slopkit_v0.1.2.elf": {
     "download_count": 3,
     "deleted_at": "2026-12-29"
+  },
+  "nexHEN_v1.50.elf": {
+    "download_count": 5,
+    "deleted_at": "2027-01-02"
   }
 }
